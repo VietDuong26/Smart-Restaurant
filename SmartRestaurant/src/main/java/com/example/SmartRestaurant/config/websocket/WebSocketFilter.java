@@ -67,7 +67,7 @@ public class WebSocketFilter implements ChannelInterceptor {
                     }
                     String hostId = accessor.getUser().getName();
                     String destination = accessor.getDestination();
-                    if (destination.isBlank() || !destination.equals("/host/" + hostId)) {
+                    if (destination.isBlank() || !destination.startsWith("/host/" + hostId)) {
                         throw new ValidateException("Không được phép lắng nghe");
                     }
                     break;

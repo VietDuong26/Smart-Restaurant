@@ -4,12 +4,8 @@ package com.example.SmartRestaurant.config.init;
 import com.example.SmartRestaurant.common.enums.AccountType;
 import com.example.SmartRestaurant.common.enums.RoleStatus;
 import com.example.SmartRestaurant.common.enums.UserStatus;
-import com.example.SmartRestaurant.entity.PermissionEntity;
-import com.example.SmartRestaurant.entity.RoleEntity;
-import com.example.SmartRestaurant.entity.UserEntity;
-import com.example.SmartRestaurant.repository.PermissionRepository;
-import com.example.SmartRestaurant.repository.RoleRepository;
-import com.example.SmartRestaurant.repository.UserRepository;
+import com.example.SmartRestaurant.entity.*;
+import com.example.SmartRestaurant.repository.*;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -28,13 +24,12 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Slf4j
 public class InitConfig {
-
     RoleRepository roleRepository;
-
     PermissionRepository permissionRepository;
-    PasswordEncoder passwordEncoder;
-
     UserRepository userRepository;
+    PrinterAreaRepository printerAreaRepository;
+    PrintRuleRepository printRuleRepository;
+    PasswordEncoder passwordEncoder;
 
     List<String> permissions = List.of(
             //SHOP
@@ -117,16 +112,25 @@ public class InitConfig {
             "PERM_ORDER_TABLE_MERGE",
             "PERM_ORDER_TABLE_MOVE",
             "PERM_ORDER_PAYMENT",
+            "PERM_ORDER_PRINT",
 
             //HOST-DEVICE
             "PERM_HOST_DEVICE_REGISTER",
             //ATTENDANCE
-            "PERM_CHECK_ATTENDANCE"
+            "PERM_CHECK_ATTENDANCE",
+            //PRINTER
+            "PERM_PRINTER_CREATE",
+            "PERM_PRINTER_SYSTEM_VIEW",
+            "PERM_PRINTER_TEST_PRINT",
+            "PERM_PRINTER_DELETE"
     );
     List<String> roles = List.of(
             "ROLE_ADMIN"
             , "ROLE_OWNER"
     );
+    List<String> printerAreas = List.of("KITCHEN", "BAR");
+    List<String> printRulesOfKitchen = List.of("KITCHEN_ORDER", "VOID_ITEM");
+    List<String> printRulesOfBar = List.of("PROVISIONAL_BILL", "RECEIPT");
 
     @Bean
     CommandLineRunner init(@Value("${admin.email}") String adminEmail,
@@ -134,6 +138,7 @@ public class InitConfig {
         return args -> {
             try {
                 initRoleAndPermission();
+                initPrinterAreaAndPrintRule();
                 initAdmin(adminEmail, adminPassword);
             } catch (Exception e) {
                 log.error("Init role data failed: " + e.getMessage());
@@ -158,13 +163,74 @@ public class InitConfig {
         List<PermissionEntity> permissionList = permissionRepository.findAll();
         for (String roleName : roles
         ) {
-            if (roleRepository.findByName(roleName) == null) {
-                RoleEntity role = new RoleEntity();
-                role.setName(roleName);
-                role.setStatus(RoleStatus.ACTIVE);
+            RoleEntity role = roleRepository.findByName(roleName);
+            if (role == null) {
+                RoleEntity newRole = new RoleEntity();
+                newRole.setName(roleName);
+                newRole.setStatus(RoleStatus.ACTIVE);
                 //gán tất cả các permission có sẵn cho admin và owner
-                role.setPermissions(new HashSet<>(permissionList));
-                roleRepository.save(role);
+                newRole.setPermissions(new HashSet<>(permissionList));
+                roleRepository.save(newRole);
+            }
+            role.setPermissions(new HashSet<>(permissionList));
+            roleRepository.save(role);
+        }
+    }
+
+    private void initPrinterAreaAndPrintRule() {
+        for (String printRuleName : printRulesOfKitchen) {
+            if (!printRuleRepository.existsByName(printRuleName)) {
+                PrintRuleEntity printRule = new PrintRuleEntity();
+                printRule.setName(printRuleName);
+                printRuleRepository.save(printRule);
+            }
+        }
+
+        for (String printRuleName : printRulesOfBar) {
+            if (!printRuleRepository.existsByName(printRuleName)) {
+                PrintRuleEntity printRule = new PrintRuleEntity();
+                printRule.setName(printRuleName);
+                printRuleRepository.save(printRule);
+            }
+        }
+
+        List<PrintRuleEntity> printRuleEntitiesOfKitchen = printRuleRepository.findAllByNameIn(printRulesOfKitchen);
+        List<PrintRuleEntity> printRuleEntitiesOfBar = printRuleRepository.findAllByNameIn(printRulesOfBar);
+        for (String printerAreaName : printerAreas) {
+            if (!printerAreaRepository.existsByName(printerAreaName)) {
+                PrinterAreaEntity printerArea = new PrinterAreaEntity();
+                printerArea.setName(printerAreaName);
+                PrinterAreaEntity savedPrinterAreaEntity = printerAreaRepository.save(printerArea);
+                switch (printerAreaName) {
+                    case "KITCHEN" -> {
+                        for (PrintRuleEntity printRule : printRuleEntitiesOfKitchen) {
+                            printRule.setPrinterArea(savedPrinterAreaEntity);
+                        }
+                        printRuleRepository.saveAll(printRuleEntitiesOfKitchen);
+                    }
+                    case "BAR" -> {
+                        for (PrintRuleEntity printRule : printRuleEntitiesOfBar) {
+                            printRule.setPrinterArea(savedPrinterAreaEntity);
+                        }
+                        printRuleRepository.saveAll(printRuleEntitiesOfBar);
+                    }
+                }
+
+            }
+            PrinterAreaEntity printerArea = printerAreaRepository.findByName(printerAreaName);
+            switch (printerAreaName) {
+                case "KITCHEN" -> {
+                    for (PrintRuleEntity printRule : printRuleEntitiesOfKitchen) {
+                        printRule.setPrinterArea(printerArea);
+                    }
+                    printRuleRepository.saveAll(printRuleEntitiesOfKitchen);
+                }
+                case "BAR" -> {
+                    for (PrintRuleEntity printRule : printRuleEntitiesOfBar) {
+                        printRule.setPrinterArea(printerArea);
+                    }
+                    printRuleRepository.saveAll(printRuleEntitiesOfBar);
+                }
             }
         }
     }

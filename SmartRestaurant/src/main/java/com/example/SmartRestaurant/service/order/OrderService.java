@@ -24,4 +24,6 @@ public interface OrderService {
 
     OrderResponse getByTableId(Long tableId);
 
+    void print(Long shopId, Long orderId,Long printRuleId);
+
 }

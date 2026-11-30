@@ -12,14 +12,16 @@ public class PrintJobMapper {
                 .type(request.getType())
                 .contentData(request.getContentData())
                 .hostDevice(request.getHostDevice())
+                .printer(request.getPrinter())
                 .build();
     }
 
     public PrintJobResponse toResponse(PrintJobEntity printJob) {
         return PrintJobResponse.builder()
                 .id(printJob.getId())
-                .type(printJob.getType())
+                .type(printJob.getType().getName())
                 .contentData(printJob.getContentData())
+                .printerSystemName(printJob.getPrinter().getSystemName())
                 .build();
     }
 }

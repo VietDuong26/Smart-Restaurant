@@ -1,6 +1,5 @@
 package com.example.SmartRestaurant.entity;
 
-import com.example.SmartRestaurant.common.enums.PrintRuleType;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -19,14 +18,20 @@ public class PrintJobEntity {
     private Long id;
 
     @ManyToOne
-    @JoinColumn(name="host_device_id")
+    @JoinColumn(name = "host_device_id")
     private HostDeviceEntity hostDevice;
 
-    @Enumerated(EnumType.STRING)
-    private PrintRuleType type;
+    @ManyToOne
+    @JoinColumn(name = "printer_id")
+    private PrinterEntity printer;
+
+    @ManyToOne
+    @JoinColumn(name = "print_rule_id")
+    private PrintRuleEntity type;
 
     @Column(columnDefinition = "json")
     private String contentData;
+
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;

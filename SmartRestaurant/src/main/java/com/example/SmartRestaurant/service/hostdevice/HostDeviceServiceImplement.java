@@ -48,4 +48,5 @@ public class HostDeviceServiceImplement implements HostDeviceService {
         savedHostDevice.setToken(token);
         return mapper.toResponse(repository.save(savedHostDevice));
     }
+
 }

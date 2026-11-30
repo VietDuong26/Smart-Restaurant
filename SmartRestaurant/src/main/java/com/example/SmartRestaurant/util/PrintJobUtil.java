@@ -16,13 +16,10 @@ public final class PrintJobUtil {
             Long orderId,
             String tableName,
             String areaName,
-            String userName,
             LocalDateTime createdAt,
-            BigDecimal subTotal,
-            BigDecimal discount,
+            Integer totalItems,
             BigDecimal totalAmount,
             String paymentMethod,
-            BigDecimal change,
             List<OrderItemResponse> items) {
         String data = "{" +
                 "\"printRuleType\":\"" + printRuleType + "\"," +
@@ -32,13 +29,10 @@ public final class PrintJobUtil {
                 "\"orderId\":" + orderId + "," +
                 "\"tableName\":\"" + tableName + "\"," +
                 "\"areaName\":\"" + areaName + "\"," +
-                "\"userName\":\"" + userName + "\"," +
                 "\"createdAt\":\"" + createdAt + "\"," +
-                "\"subTotal\":" + subTotal + "," +
-                "\"discount\":" + discount + "," +
+                "\"totalItems\":" + totalItems + "," +
                 "\"totalAmount\":" + totalAmount + "," +
                 "\"paymentMethod\":\"" + paymentMethod + "\"," +
-                "\"change\":" + change + "," +
                 "\"items\":[";
 
         for (int i = 0; i < items.size(); i++) {
@@ -86,7 +80,8 @@ public final class PrintJobUtil {
                     "\"productName\":\"" + item.getProductName() + "\"," +
                     "\"price\":" + item.getPrice() + "," +
                     "\"quantity\":" + item.getQuantity() + "," +
-                    "\"totalPrice\":" + item.getTotalPrice() +
+                    "\"totalPrice\":" + item.getTotalPrice() + "," +
+                    "\"note\":\"" + item.getNote() + "\"" +
                     "}";
 
             if (i < items.size() - 1) {

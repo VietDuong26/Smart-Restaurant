@@ -1,6 +1,5 @@
 package com.example.SmartRestaurant.dto.response;
 
-import com.example.SmartRestaurant.common.enums.PrintRuleType;
 import lombok.*;
 
 @AllArgsConstructor
@@ -10,6 +9,7 @@ import lombok.*;
 @Builder
 public class PrintJobResponse {
     private Long id;
-    private PrintRuleType type;
+    private String type;
     private String contentData;
+    private String printerSystemName;
 }

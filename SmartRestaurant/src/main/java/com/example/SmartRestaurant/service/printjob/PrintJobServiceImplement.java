@@ -1,5 +1,7 @@
 package com.example.SmartRestaurant.service.printjob;
 
+import com.example.SmartRestaurant.common.enums.HostCommand;
+import com.example.SmartRestaurant.dto.request.MessageRequest;
 import com.example.SmartRestaurant.dto.request.PrintJobRequest;
 import com.example.SmartRestaurant.entity.PrintJobEntity;
 import com.example.SmartRestaurant.mapper.PrintJobMapper;
@@ -10,6 +12,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 
 @Service
 @RequiredArgsConstructor
@@ -26,6 +30,10 @@ public class PrintJobServiceImplement implements PrintJobService {
     public void create(PrintJobRequest request) {
         PrintJobEntity printJob = mapper.toEntity(request);
         PrintJobEntity savedPrintJob = repository.save(printJob);
-        messagingTemplate.convertAndSend("/host/" + savedPrintJob.getHostDevice().getId(), mapper.toResponse(savedPrintJob));
+        MessageRequest message =
+                new MessageRequest(HostCommand.PRINT + "_" + LocalDateTime.now(),
+                        HostCommand.PRINT,
+                        mapper.toResponse(savedPrintJob));
+        messagingTemplate.convertAndSend("/host/" + savedPrintJob.getHostDevice().getId(), message);
     }
 }

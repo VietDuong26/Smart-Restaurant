@@ -155,4 +155,21 @@ public class OrderController {
                 , LocalDateTime.now()
         ));
     }
+
+    @PostMapping("/{shopId}/receipt/{orderId}")
+    @Operation(summary = "In đơn hàng")
+    @PreAuthorize("hasAuthority('PERM_ORDER_PRINT')")
+    public ResponseEntity<ApiResponse<Void>>print(
+            @PathVariable Long shopId,
+            @PathVariable Long orderId,
+            @RequestParam Long printRuleId
+    ) {
+        orderService.print(shopId, orderId,printRuleId);
+        return ResponseEntity.status(200).body(new ApiResponse<>(
+                200
+                , "Thành công"
+                , null
+                , LocalDateTime.now()
+        ));
+    }
 }

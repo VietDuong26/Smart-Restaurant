@@ -6,18 +6,12 @@ import com.example.SmartRestaurant.dto.request.OrderRequest;
 import com.example.SmartRestaurant.dto.request.PrintJobRequest;
 import com.example.SmartRestaurant.dto.response.OrderItemResponse;
 import com.example.SmartRestaurant.dto.response.OrderResponse;
-import com.example.SmartRestaurant.entity.HostDeviceEntity;
-import com.example.SmartRestaurant.entity.OrderEntity;
-import com.example.SmartRestaurant.entity.ShopEntity;
-import com.example.SmartRestaurant.entity.TableEntity;
+import com.example.SmartRestaurant.entity.*;
 import com.example.SmartRestaurant.exception.InvalidStatusException;
 import com.example.SmartRestaurant.exception.NotFoundException;
 import com.example.SmartRestaurant.exception.ValidateException;
 import com.example.SmartRestaurant.mapper.OrderMapper;
-import com.example.SmartRestaurant.repository.HostDeviceRepository;
-import com.example.SmartRestaurant.repository.OrderRepository;
-import com.example.SmartRestaurant.repository.ShopRepository;
-import com.example.SmartRestaurant.repository.TableRepository;
+import com.example.SmartRestaurant.repository.*;
 import com.example.SmartRestaurant.security.CurrentUserProvider;
 import com.example.SmartRestaurant.service.authorization.AuthorizationService;
 import com.example.SmartRestaurant.service.inventorydocument.InventoryDocumentService;
@@ -27,7 +21,6 @@ import com.example.SmartRestaurant.util.PrintJobUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -59,12 +52,15 @@ public class OrderServiceImplement implements OrderService {
 
     CurrentUserProvider currentUserProvider;
 
-    SimpMessagingTemplate messagingTemplate;
-
     PrintJobService printJobService;
 
     HostDeviceRepository hostDeviceRepository;
-    private final InventoryDocumentService inventoryDocumentService;
+
+    PrinterRepository printerRepository;
+
+    InventoryDocumentService inventoryDocumentService;
+    PrinterAreaRepository printerAreaRepository;
+    PrintRuleRepository printRuleRepository;
 
 
     @Override
@@ -109,15 +105,10 @@ public class OrderServiceImplement implements OrderService {
         orderResponse.setItemResponses(itemResponses);
         table.setOrderStatus(TableOrderStatus.OCCUPIED);
         tableRepository.save(table);
+        // tạo printjobrequest
         PrintJobRequest printJobRequest = new PrintJobRequest();
-        HostDeviceEntity hostDevice = hostDeviceRepository.findByShop_Id(shopId);
-        if (hostDevice == null) {
-            throw new ValidateException("Shop chưa đăng ký máy chủ");
-        }
-        printJobRequest.setHostDevice(hostDevice);
-        printJobRequest.setType(PrintRuleType.KITCHEN_ORDER);
         printJobRequest.setContentData(PrintJobUtil.generateKitchenOrderContentData(
-                String.valueOf(PrintRuleType.KITCHEN_ORDER),
+                "KITCHEN_ORDER",
                 table.getName(),
                 table.getArea().getName(),
                 currentUserProvider.getCurrentUsername(),
@@ -125,7 +116,7 @@ public class OrderServiceImplement implements OrderService {
                 itemResponses,
                 itemResponses.stream().mapToInt(OrderItemResponse::getQuantity).sum()
         ));
-        printJobService.create(printJobRequest);
+        createPrintJobRequest(shopId, "KITCHEN", "KITCHEN_ORDER", printJobRequest);
         return orderResponse;
     }
 
@@ -159,15 +150,10 @@ public class OrderServiceImplement implements OrderService {
         }
         order = orderIsPendingInTable.get(0);
         List<OrderItemResponse> itemResponses = orderItemService.deleteAll(order, request.getOrderItemIds());
+        // tạo printjobrequest
         PrintJobRequest printJobRequest = new PrintJobRequest();
-        HostDeviceEntity hostDevice = hostDeviceRepository.findByShop_Id(shopId);
-        if (hostDevice == null) {
-            throw new ValidateException("Shop chưa đăng ký máy chủ");
-        }
-        printJobRequest.setHostDevice(hostDevice);
-        printJobRequest.setType(PrintRuleType.VOID_ITEM);
         printJobRequest.setContentData(PrintJobUtil.generateKitchenOrderContentData(
-                String.valueOf(PrintRuleType.VOID_ITEM),
+                "VOID_ITEM",
                 table.getName(),
                 table.getArea().getName(),
                 currentUserProvider.getCurrentUsername(),
@@ -175,7 +161,9 @@ public class OrderServiceImplement implements OrderService {
                 itemResponses,
                 itemResponses.stream().mapToInt(OrderItemResponse::getQuantity).sum()
         ));
-        printJobService.create(printJobRequest);
+        createPrintJobRequest(shopId, "KITCHEN", "VOID_ITEM", printJobRequest);
+
+
     }
 
     @Override
@@ -214,23 +202,18 @@ public class OrderServiceImplement implements OrderService {
         orderResponse.setItemResponses(itemResponses);
         table.setOrderStatus(TableOrderStatus.OCCUPIED);
         tableRepository.save(table);
+        // tạo printjobrequest
         PrintJobRequest printJobRequest = new PrintJobRequest();
-        HostDeviceEntity hostDevice = hostDeviceRepository.findByShop_Id(table.getArea().getShop().getId());
-        if (hostDevice == null) {
-            throw new ValidateException("Shop chưa đăng ký máy chủ");
-        }
-        printJobRequest.setHostDevice(hostDevice);
-        printJobRequest.setType(PrintRuleType.KITCHEN_ORDER);
         printJobRequest.setContentData(PrintJobUtil.generateKitchenOrderContentData(
-                String.valueOf(PrintRuleType.KITCHEN_ORDER),
+                "KITCHEN_ORDER",
                 table.getName(),
                 table.getArea().getName(),
-                "Unknown_" + table.getName(),
+                currentUserProvider.getCurrentUsername(),
                 String.valueOf(order.getCreatedAt()),
                 itemResponses,
                 itemResponses.stream().mapToInt(OrderItemResponse::getQuantity).sum()
         ));
-        printJobService.create(printJobRequest);
+        createPrintJobRequest(table.getArea().getShop().getId(), "KITCHEN", "KITCHEN_ORDER", printJobRequest);
         return orderResponse;
     }
 
@@ -246,7 +229,7 @@ public class OrderServiceImplement implements OrderService {
         return orders.stream().map(x -> {
             OrderResponse response = mapper.toResponse(x);
             response.setTotalPrice(orderItemService.getTotalPriceByOrderId(x.getId()));
-            response.setItemResponses(orderItemService.getAllByOrderId(x.getId()));
+            response.setItemResponses(orderItemService.getAllByOrderId(x.getId(), null));
             return response;
         }).collect(Collectors.toList());
     }
@@ -385,7 +368,24 @@ public class OrderServiceImplement implements OrderService {
         inventoryDocumentService.deductStockByOrderId(orderId);
         OrderResponse orderResponse = mapper.toResponse(order);
         orderResponse.setTotalPrice(totalPrice);
-        messagingTemplate.convertAndSend("/host/" + shopId, orderResponse);
+        orderResponse.setItemResponses(orderItemService.getAllByOrderId(order.getId(), OrderItemStatus.ACTIVE));
+        // tạo printjobrequest
+        PrintJobRequest printJobRequest = new PrintJobRequest();
+        printJobRequest.setContentData(PrintJobUtil.generateReceiptContentData(
+                "RECEIPT",
+                shop.getName(),
+                shop.getPhoneNumber(),
+                shop.getAddress(),
+                orderId,
+                order.getTable().getName(),
+                order.getTable().getArea().getName(),
+                order.getCreatedAt(),
+                orderResponse.getItemResponses().stream().mapToInt(OrderItemResponse::getQuantity).sum(),
+                totalPrice,
+                String.valueOf(order.getPaymentMethod()),
+                orderResponse.getItemResponses()
+        ));
+        createPrintJobRequest(shopId, "BAR", "RECEIPT", printJobRequest);
         return orderResponse;
     }
 
@@ -411,8 +411,136 @@ public class OrderServiceImplement implements OrderService {
         OrderEntity order = orderIsPendingInTable.get(0);
         OrderResponse response = mapper.toResponse(order);
         response.setTotalPrice(orderItemService.getTotalPriceByOrderId(order.getId()));
-        response.setItemResponses(orderItemService.getAllByOrderId(order.getId()));
+        response.setItemResponses(orderItemService.getAllByOrderId(order.getId(), null));
         return response;
     }
 
+    @Override
+    public void print(Long shopId, Long orderId, Long printRuleId) {
+        ShopEntity shop = shopRepository.findById(shopId)
+                .orElseThrow(() -> new NotFoundException("Cửa hàng"));
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_ORDER_PRINT");
+        OrderEntity order = repository.findById(orderId)
+                .orElseThrow(() -> new NotFoundException("Đơn hàng"));
+        BigDecimal totalPrice = orderItemService.getTotalPriceByOrderId(orderId);
+        OrderResponse orderResponse = mapper.toResponse(order);
+        orderResponse.setTotalPrice(totalPrice);
+        orderResponse.setItemResponses(orderItemService.getAllByOrderId(order.getId(), OrderItemStatus.ACTIVE));
+        PrintRuleEntity rule = printRuleRepository.findById(printRuleId)
+                .orElseThrow(() -> new NotFoundException("Quy tắc in"));
+        PrintJobRequest printJobRequest = new PrintJobRequest();
+        switch (rule.getName()) {
+            case "KITCHEN_ORDER" -> {
+                List<OrderItemResponse> itemResponses=orderItemService.getAllByOrderId(order.getId(),
+                        OrderItemStatus.ACTIVE);
+                printJobRequest.setContentData(PrintJobUtil.generateKitchenOrderContentData(
+                        "KITCHEN_ORDER",
+                        order.getTable().getName(),
+                        order.getTable().getArea().getName(),
+                        currentUserProvider.getCurrentUsername(),
+                        String.valueOf(order.getCreatedAt()),
+                        itemResponses,
+                        itemResponses.stream().mapToInt(OrderItemResponse::getQuantity).sum()
+                ));
+            }
+            case "VOID_ITEM" -> {
+                List<OrderItemResponse> itemResponses=orderItemService.getAllByOrderId(order.getId(),
+                        OrderItemStatus.INACTIVE);
+                printJobRequest.setContentData(PrintJobUtil.generateKitchenOrderContentData(
+                        "VOID_ITEM",
+                        order.getTable().getName(),
+                        order.getTable().getArea().getName(),
+                        currentUserProvider.getCurrentUsername(),
+                        String.valueOf(order.getCreatedAt()),
+                        itemResponses,
+                        itemResponses.stream().mapToInt(OrderItemResponse::getQuantity).sum()
+                ));
+            }
+            case "PROVISIONAL_BILL" -> {
+                printJobRequest.setContentData(PrintJobUtil.generateReceiptContentData(
+                        "PROVISIONAL_BILL",
+                        shop.getName(),
+                        shop.getPhoneNumber(),
+                        shop.getAddress(),
+                        orderId,
+                        order.getTable().getName(),
+                        order.getTable().getArea().getName(),
+                        order.getCreatedAt(),
+                        orderResponse.getItemResponses().stream().mapToInt(OrderItemResponse::getQuantity).sum(),
+                        totalPrice,
+                        null,
+                        orderResponse.getItemResponses()
+                ));
+            }
+            case "RECEIPT" -> {
+                printJobRequest.setContentData(PrintJobUtil.generateReceiptContentData(
+                        "RECEIPT",
+                        shop.getName(),
+                        shop.getPhoneNumber(),
+                        shop.getAddress(),
+                        orderId,
+                        order.getTable().getName(),
+                        order.getTable().getArea().getName(),
+                        order.getCreatedAt(),
+                        orderResponse.getItemResponses().stream().mapToInt(OrderItemResponse::getQuantity).sum(),
+                        totalPrice,
+                        String.valueOf(order.getPaymentMethod()==null
+                                ?"Chưa thanh toán"
+                                :order.getPaymentMethod()),
+                        orderResponse.getItemResponses()
+                ));
+            }
+        }
+        createPrintJobRequest(shopId,rule.getPrinterArea().getName(),rule.getName(),printJobRequest);
+    }
+
+
+    private void createPrintJobRequest(
+            Long shopId,
+            String printerAreaName,
+            String printRuleName,
+            PrintJobRequest request
+    ) {
+        // Lấy host device
+        HostDeviceEntity hostDevice = hostDeviceRepository.findByShop_Id(shopId);
+
+        if (hostDevice == null) {
+            throw new ValidateException("Shop chưa đăng ký máy chủ");
+        }
+
+        // Lấy printer area
+        PrinterAreaEntity printerArea =
+                printerAreaRepository.findByName(printerAreaName);
+
+        if (printerArea == null) {
+            throw new NotFoundException("Khu vực máy in");
+        }
+
+        // Lấy print rule
+        PrintRuleEntity printRule =
+                printRuleRepository.findByName(printRuleName);
+
+        if (printRule == null) {
+            throw new NotFoundException("Quy tắc in");
+        }
+
+        // Lấy danh sách máy in thuộc area
+        List<PrinterEntity> printers =
+                printerRepository.findAllByHostDevice_IdAndArea(
+                        hostDevice.getId(),
+                        printerArea
+                );
+
+        if (printers.isEmpty()) {
+            throw new ValidateException("Shop chưa có máy in thuộc khu vực " + printerAreaName);
+        }
+
+        // Tạo PrintJob cho từng máy in
+        for (PrinterEntity printer : printers) {
+            request.setHostDevice(hostDevice);
+            request.setType(printRule);
+            request.setPrinter(printer);
+            printJobService.create(request);
+        }
+    }
 }

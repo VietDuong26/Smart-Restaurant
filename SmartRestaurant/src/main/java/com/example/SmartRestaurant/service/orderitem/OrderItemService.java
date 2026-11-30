@@ -1,5 +1,6 @@
 package com.example.SmartRestaurant.service.orderitem;
 
+import com.example.SmartRestaurant.common.enums.OrderItemStatus;
 import com.example.SmartRestaurant.dto.request.OrderItemRequest;
 import com.example.SmartRestaurant.dto.response.OrderItemResponse;
 import com.example.SmartRestaurant.entity.OrderEntity;
@@ -21,5 +22,5 @@ public interface OrderItemService {
 
     BigDecimal getTotalPriceByOrderId(Long orderId);
 
-    List<OrderItemResponse> getAllByOrderId(Long orderId);
+    List<OrderItemResponse> getAllByOrderId(Long orderId, OrderItemStatus status);
 }

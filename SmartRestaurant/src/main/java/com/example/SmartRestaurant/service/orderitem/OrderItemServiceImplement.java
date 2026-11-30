@@ -120,8 +120,10 @@ public class OrderItemServiceImplement implements OrderItemService {
     }
 
     @Override
-    public List<OrderItemResponse> getAllByOrderId(Long orderId) {
-        List<OrderItemEntity> items = repository.findAllByOrderId(orderId);
+    public List<OrderItemResponse> getAllByOrderId(Long orderId, OrderItemStatus status) {
+        List<OrderItemEntity> items = status == null
+                ? repository.findAllByOrderId(orderId)
+                : repository.findAllByOrderIdAndStatus(orderId, status);
         return items.stream().map(x -> mapper.toResponse(x)).collect(Collectors.toList());
     }
 }

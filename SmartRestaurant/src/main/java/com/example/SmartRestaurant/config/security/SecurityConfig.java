@@ -35,7 +35,7 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfig() {
         //cấu hình cho phép domain nào được gọi qua be server
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:5173"));
+        config.setAllowedOrigins(List.of("http://localhost:5173", "http://127.0.0.1:5500"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
@@ -58,8 +58,7 @@ public class SecurityConfig {
                                 , "/smart-restaurant/v1/auth/activate-account"
                                 , "/smart-restaurant/v1/auth/resend-otp"
                                 , "/smart-restaurant/v1/auth/refresh-token"
-                                , "/ws"
-                                , "/send"
+                                , "/ws/**"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
