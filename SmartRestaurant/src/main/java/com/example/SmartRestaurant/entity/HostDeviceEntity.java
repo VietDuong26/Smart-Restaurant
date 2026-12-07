@@ -20,6 +20,9 @@ public class HostDeviceEntity {
 
     private String name;
 
+    @Enumerated(EnumType.STRING)
+    private HostDeviceStatus status;
+
     @OneToOne
     @JoinColumn(name = "shop_id", nullable = false)
     private ShopEntity shop;

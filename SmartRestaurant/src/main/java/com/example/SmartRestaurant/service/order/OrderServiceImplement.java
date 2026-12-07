@@ -502,7 +502,7 @@ public class OrderServiceImplement implements OrderService {
             PrintJobRequest request
     ) {
         // Lấy host device
-        HostDeviceEntity hostDevice = hostDeviceRepository.findByShop_Id(shopId);
+        HostDeviceEntity hostDevice = hostDeviceRepository.findByShop_IdAndStatus(shopId,HostDeviceStatus.READY);
 
         if (hostDevice == null) {
             throw new ValidateException("Shop chưa đăng ký máy chủ");

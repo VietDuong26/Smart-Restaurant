@@ -1,6 +1,7 @@
 package com.example.SmartRestaurant.service.printer;
 
 import com.example.SmartRestaurant.common.enums.HostCommand;
+import com.example.SmartRestaurant.common.enums.HostDeviceStatus;
 import com.example.SmartRestaurant.dto.request.MessageRequest;
 import com.example.SmartRestaurant.dto.request.PrinterRequest;
 import com.example.SmartRestaurant.dto.response.PrinterResponse;
@@ -39,7 +40,7 @@ public class PrinterServiceImplement implements PrinterService {
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
         authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_PRINTER_CREATE");
         validateRequest(request);
-        HostDeviceEntity hostDevice = hostDeviceRepository.findByShop_Id(shopId);
+        HostDeviceEntity hostDevice = hostDeviceRepository.findByShop_IdAndStatus(shopId, HostDeviceStatus.READY);
         if (hostDevice == null) {
             throw new ValidateException("Shop chưa đăng ký máy chủ");
         }
@@ -61,7 +62,7 @@ public class PrinterServiceImplement implements PrinterService {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
         authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_PRINTER_SYSTEM_VIEW");
-        HostDeviceEntity hostDevice = hostDeviceRepository.findByShop_Id(shopId);
+        HostDeviceEntity hostDevice = hostDeviceRepository.findByShop_IdAndStatus(shopId,HostDeviceStatus.READY);
         if (hostDevice == null) {
             throw new ValidateException("Shop chưa đăng ký máy chủ");
         }

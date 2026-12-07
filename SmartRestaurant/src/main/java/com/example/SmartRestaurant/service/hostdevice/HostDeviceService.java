@@ -8,4 +8,6 @@ public interface HostDeviceService {
     HostDeviceResponse create(Long shopId, HostDeviceRequest request);
 
 
+    HostDeviceResponse activate(Long hostDeviceId);
+
 }

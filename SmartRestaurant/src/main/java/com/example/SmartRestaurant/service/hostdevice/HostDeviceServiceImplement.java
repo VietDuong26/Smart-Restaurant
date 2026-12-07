@@ -1,10 +1,12 @@
 package com.example.SmartRestaurant.service.hostdevice;
 
+import com.example.SmartRestaurant.common.enums.HostDeviceStatus;
 import com.example.SmartRestaurant.config.jwt.JwtService;
 import com.example.SmartRestaurant.dto.request.HostDeviceRequest;
 import com.example.SmartRestaurant.dto.response.HostDeviceResponse;
 import com.example.SmartRestaurant.entity.HostDeviceEntity;
 import com.example.SmartRestaurant.entity.ShopEntity;
+import com.example.SmartRestaurant.exception.InvalidStatusException;
 import com.example.SmartRestaurant.exception.NotFoundException;
 import com.example.SmartRestaurant.mapper.HostDeviceMapper;
 import com.example.SmartRestaurant.repository.HostDeviceRepository;
@@ -41,12 +43,25 @@ public class HostDeviceServiceImplement implements HostDeviceService {
         }
         HostDeviceEntity newHostDevice = mapper.toEntity(request);
         newHostDevice.setShop(shop);
+        newHostDevice.setStatus(HostDeviceStatus.PENDING);
         HostDeviceEntity savedHostDevice = repository.save(newHostDevice);
         String token = jwtService.generateHostDeviceRefreshToken(savedHostDevice.getId(),
                 savedHostDevice.getName(),
                 shopId);
         savedHostDevice.setToken(token);
         return mapper.toResponse(repository.save(savedHostDevice));
+    }
+
+    @Override
+    public HostDeviceResponse activate(Long hostDeviceId) {
+        HostDeviceEntity hostDevice=repository.findById(hostDeviceId)
+                .orElseThrow(()->new NotFoundException("Máy chủ"));
+        authorizationService.checkOwnerOrPermissionInShop(hostDevice.getShop(),"PERM_HOST_DEVICE_ACTIVATE");
+        if(!hostDevice.getStatus().equals(HostDeviceStatus.PENDING)){
+            throw new InvalidStatusException("máy chủ");
+        }
+        hostDevice.setStatus(HostDeviceStatus.READY);
+        return mapper.toResponse(repository.save(hostDevice));
     }
 
 }

@@ -26,7 +26,7 @@ import static com.example.SmartRestaurant.validator.CategoryValidator.validateCa
 @RequiredArgsConstructor
 @FieldDefaults(makeFinal = true, level = AccessLevel.PRIVATE)
 @Transactional
-public class CategoryServiceImpl implements CategoryService {
+public class CategoryServiceImplement implements CategoryService {
     CategoryRepository repository;
     AuthorizationService authorizationService;
     CategoryMapper mapper;

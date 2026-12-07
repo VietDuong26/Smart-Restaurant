@@ -21,7 +21,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 @FieldDefaults(makeFinal = true, level = AccessLevel.PRIVATE)
 
-public class AuthorizationServiceImpl implements AuthorizationService {
+public class AuthorizationServiceImplement implements AuthorizationService {
     CurrentUserProvider currentUserProvider;
 
     EmploymentRepository employmentRepository;

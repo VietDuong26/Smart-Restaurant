@@ -37,4 +37,17 @@ public class HostDeviceController {
                 LocalDateTime.now()
         ));
     }
+    @PatchMapping("/{hostDeviceId}")
+    @Operation(summary = "Khởi động máy chủ vật lý")
+    @PreAuthorize("hasAuthority('PERM_HOST_DEVICE_ACTIVATE')")
+    ResponseEntity<ApiResponse<HostDeviceResponse>> activate(
+            @PathVariable Long hostDeviceId
+    ) {
+        return ResponseEntity.status(200).body(new ApiResponse<>(
+                200,
+                "Thành công",
+                service.activate(hostDeviceId),
+                LocalDateTime.now()
+        ));
+    }
 }

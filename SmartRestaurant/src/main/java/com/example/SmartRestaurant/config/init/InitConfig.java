@@ -116,13 +116,16 @@ public class InitConfig {
 
             //HOST-DEVICE
             "PERM_HOST_DEVICE_REGISTER",
+            "PERM_HOST_DEVICE_ACTIVATE",
             //ATTENDANCE
             "PERM_CHECK_ATTENDANCE",
             //PRINTER
             "PERM_PRINTER_CREATE",
             "PERM_PRINTER_SYSTEM_VIEW",
             "PERM_PRINTER_TEST_PRINT",
-            "PERM_PRINTER_DELETE"
+            "PERM_PRINTER_DELETE",
+            //DASHBOARD
+            "PERM_DASHBOARD_OVERVIEW"
     );
     List<String> roles = List.of(
             "ROLE_ADMIN"
