@@ -46,7 +46,7 @@ public class PrinterServiceImplement implements PrinterService {
         }
         boolean findPrinterByNameAndHostId = repository.existsBySystemNameAndHostDevice_Id(request.getSystemName()
                 , hostDevice.getId());
-        if (!findPrinterByNameAndHostId) {
+        if (findPrinterByNameAndHostId) {
             throw new ValidateException("Tên máy in đã được đăng ký");
         }
         PrinterAreaEntity printerArea = printerAreaRepository.findById(request.getPrinterAreaId())
