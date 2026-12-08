@@ -168,13 +168,11 @@ public class InitConfig {
         ) {
             RoleEntity role = roleRepository.findByName(roleName);
             if (role == null) {
-                RoleEntity newRole = new RoleEntity();
-                newRole.setName(roleName);
-                newRole.setStatus(RoleStatus.ACTIVE);
-                //gán tất cả các permission có sẵn cho admin và owner
-                newRole.setPermissions(new HashSet<>(permissionList));
-                roleRepository.save(newRole);
+                role = new RoleEntity();
+                role.setName(roleName);
+                role.setStatus(RoleStatus.ACTIVE);
             }
+            // Gán tất cả permission cho admin và owner
             role.setPermissions(new HashSet<>(permissionList));
             roleRepository.save(role);
         }
