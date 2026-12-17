@@ -28,7 +28,7 @@ public class TableController {
 
     @PostMapping("/area/{areaId}")
     @Operation(summary = "Tao bàn theo khu vực")
-    @PreAuthorize("hasAuthority('PERM_TABLE_CREATE')")
+    @PreAuthorize("hasAuthority('PERM_TABLE_ACTION')")
     ResponseEntity<ApiResponse<TableResponse>> create(
             @PathVariable Long areaId,
             @RequestBody TableRequest request
@@ -73,7 +73,7 @@ public class TableController {
 
     @PutMapping("/{tableId}")
     @Operation(summary = "Sửa bàn")
-    @PreAuthorize("hasAuthority('PERM_TABLE_UPDATE')")
+    @PreAuthorize("hasAuthority('PERM_TABLE_ACTION')")
     ResponseEntity<ApiResponse<TableResponse>> update(
             @PathVariable Long tableId
             , @RequestBody TableRequest request
@@ -88,7 +88,7 @@ public class TableController {
 
     @DeleteMapping("/{tableId}")
     @Operation(summary = "Xóa bàn")
-    @PreAuthorize("hasAuthority('PERM_TABLE_DELETE')")
+    @PreAuthorize("hasAuthority('PERM_TABLE_ACTION')")
     ResponseEntity<ApiResponse<Void>> delete(
             @PathVariable Long tableId
     ) {
@@ -103,7 +103,7 @@ public class TableController {
 
     @PatchMapping("/{tableId}/activate")
     @Operation(summary = "Mở lại bàn")
-    @PreAuthorize("hasAuthority('PERM_TABLE_ACTIVATE')")
+    @PreAuthorize("hasAuthority('PERM_TABLE_ACTION')")
     ResponseEntity<ApiResponse<Void>> activate(
             @PathVariable Long tableId
     ) {

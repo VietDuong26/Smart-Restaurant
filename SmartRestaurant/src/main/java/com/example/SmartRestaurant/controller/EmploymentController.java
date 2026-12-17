@@ -30,7 +30,7 @@ public class EmploymentController {
 
     @PostMapping("/{shopId}")
     @Operation(summary = "Thêm mới quan hệ giữa nhân viên và shop")
-    @PreAuthorize("hasAuthority('PERM_EMPLOYMENT_CREATE')")
+    @PreAuthorize("hasAuthority('PERM_EMPLOYMENT_ACTION')")
     ResponseEntity<ApiResponse<EmploymentResponse>> create(
             @PathVariable Long shopId,
             @RequestBody EmploymentRequest request
@@ -45,7 +45,7 @@ public class EmploymentController {
 
     @PutMapping("/{employmentId}")
     @Operation(summary = "Sửa quan hệ giữa nhân viên và shop")
-    @PreAuthorize("hasAuthority('PERM_EMPLOYMENT_UPDATE')")
+    @PreAuthorize("hasAuthority('PERM_EMPLOYMENT_ACTION')")
     ResponseEntity<ApiResponse<EmploymentResponse>> update(
             @PathVariable Long employmentId,
             @RequestBody EmploymentUpdateRequest request
@@ -60,7 +60,7 @@ public class EmploymentController {
 
     @DeleteMapping("/{employmentId}")
     @Operation(summary = "Xóa quan hệ")
-    @PreAuthorize("hasAuthority('PERM_EMPLOYMENT_TERMINATE')")
+    @PreAuthorize("hasAuthority('PERM_EMPLOYMENT_ACTION')")
     public ResponseEntity<ApiResponse<Void>> delete(
             @PathVariable Long employmentId
     ) {
@@ -75,7 +75,7 @@ public class EmploymentController {
 
     @PostMapping("/{shopId}/existing-users/{userId}")
     @Operation(summary = "Tạo quan hệ mới với nhân viên cũ")
-    @PreAuthorize("hasAuthority('PERM_EMPLOYMENT_CREATE')")
+    @PreAuthorize("hasAuthority('PERM_EMPLOYMENT_ACTION')")
     public ResponseEntity<ApiResponse<EmploymentResponse>> createFromExistingUser(
             @PathVariable("shopId") Long shopId,
             @PathVariable("userId") Long userId,

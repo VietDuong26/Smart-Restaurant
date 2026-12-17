@@ -38,7 +38,7 @@ public class CategoryServiceImplement implements CategoryService {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Shop"));
 
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_CATEGORY_CREATE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_CATEGORY_ACTION");
         validateCategoryRequest(request);
 
         CategoryEntity category = mapper.toEntity(request);
@@ -55,7 +55,7 @@ public class CategoryServiceImplement implements CategoryService {
         CategoryEntity category = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Danh mục"));
 
-        authorizationService.checkOwnerOrPermissionInShop(category.getShop(), "PERM_CATEGORY_UPDATE");
+        authorizationService.checkOwnerOrPermissionInShop(category.getShop(), "PERM_CATEGORY_ACTION");
         validateCategoryRequest(categoryRequest);
         CategoryEntity newCategory = mapper.toEntity(categoryRequest);
         if (repository.existsByNameAndShopIdAndIdNot(
@@ -74,7 +74,7 @@ public class CategoryServiceImplement implements CategoryService {
         CategoryEntity category = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Danh mục"));
 
-        authorizationService.checkOwnerOrPermissionInShop(category.getShop(), "PERM_CATEGORY_DELETE");
+        authorizationService.checkOwnerOrPermissionInShop(category.getShop(), "PERM_CATEGORY_ACTION");
         if (category.getStatus() != CategoryStatus.ACTIVE) {
             throw new InvalidStatusException("danh mục");
         }
@@ -108,7 +108,7 @@ public class CategoryServiceImplement implements CategoryService {
         CategoryEntity category = repository.findById(categoryId)
                 .orElseThrow(() -> new NotFoundException("Danh mục"));
 
-        authorizationService.checkOwnerOrPermissionInShop(category.getShop(), "PERM_CATEGORY_ACTIVATE");
+        authorizationService.checkOwnerOrPermissionInShop(category.getShop(), "PERM_CATEGORY_ACTION");
         if (category.getStatus() != CategoryStatus.INACTIVE) {
             throw new InvalidStatusException("Danh mục");
         }

@@ -27,7 +27,7 @@ public class RecipeIngredientController {
 
     @PostMapping
     @Operation(summary = "Thêm định lượng vào công thức")
-    @PreAuthorize("hasAuthority('PERM_RECIPE_INGREDIENT_CREATE')")
+    @PreAuthorize("hasAuthority('PERM_RECIPE_INGREDIENT_ACTION')")
     ResponseEntity<ApiResponse<List<RecipeIngredientResponse>>> create(
             @PathVariable Long recipeId,
             @RequestBody List<RecipeIngredientCreateRequest> recipeIngredientRequestList
@@ -42,7 +42,7 @@ public class RecipeIngredientController {
 
     @PutMapping
     @Operation(summary = "Điều chỉnh định lượng nguyên liệu")
-    @PreAuthorize("hasAuthority('PERM_RECIPE_INGREDIENT_UPDATE')")
+    @PreAuthorize("hasAuthority('PERM_RECIPE_INGREDIENT_ACTION')")
     ResponseEntity<ApiResponse<List<RecipeIngredientResponse>>> update(
             @PathVariable Long recipeId,
             @RequestBody List<RecipeIngredientUpdateRequest> recipeIngredientRequestList
@@ -57,7 +57,7 @@ public class RecipeIngredientController {
 
     @DeleteMapping
     @Operation(summary = "Xóa định lượng nguyên liệu")
-    @PreAuthorize("hasAuthority('PERM_RECIPE_INGREDIENT_DELETE')")
+    @PreAuthorize("hasAuthority('PERM_RECIPE_INGREDIENT_ACTION')")
     ResponseEntity<ApiResponse<Void>> delete(
             @PathVariable Long recipeId,
             @RequestBody List<Long> recipeIngredientIdList

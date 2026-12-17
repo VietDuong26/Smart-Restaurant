@@ -59,7 +59,7 @@ public class WorkScheduleServiceImplement implements WorkScheduleService {
     public List<WorkScheduleResponse> create(Long shopId, LocalDate date, List<WorkScheduleRequest> requests) {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_WORK_SCHEDULE_CREATE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_WORK_SCHEDULE_ACTION");
         if (date.isBefore(LocalDate.now())) {
             throw new ValidateException("Không thể phân công cho ngày cũ");
         }
@@ -192,7 +192,7 @@ public class WorkScheduleServiceImplement implements WorkScheduleService {
     public WorkScheduleResponse update(Long shopId, Long workScheduleId, WorkScheduleUpdateRequest request) {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_WORK_SCHEDULE_UPDATE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_WORK_SCHEDULE_ACTION");
         validateUpdateRequest(request);
         WorkScheduleEntity workSchedule = repository.findByIdAndAndEmployment_Shop_IdAndStatus(
                 workScheduleId,
@@ -328,7 +328,7 @@ public class WorkScheduleServiceImplement implements WorkScheduleService {
                                                                        List<WorkScheduleActionRequest> requests) {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_WORK_SCHEDULE_UPDATE_STATUS");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_WORK_SCHEDULE_ACTION");
         EmploymentEntity employment = employmentRepository.findById(employmentId)
                 .orElseThrow(() -> new NotFoundException("Quan hệ nhân viên-cửa hàng"));
         if (!employment.getShop().getId().equals(shopId)) {

@@ -62,7 +62,7 @@ public class EmploymentServiceImplement implements EmploymentService {
         ShopEntity shop = shopRepository.findById(parentId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
 
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_EMPLOYMENT_CREATE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_EMPLOYMENT_ACTION");
         validateRequest(employmentRequest);
         //kiểm tra có roleId nào bị trùng trong request không
         Set<Long> roleIds = new HashSet<>(employmentRequest.getRoleIds());
@@ -96,7 +96,7 @@ public class EmploymentServiceImplement implements EmploymentService {
         EmploymentEntity employment = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Quan hệ nhân viên-cửa hàng"));
 
-        authorizationService.checkOwnerOrPermissionInShop(employment.getShop(), "PERM_EMPLOYMENT_UPDATE");
+        authorizationService.checkOwnerOrPermissionInShop(employment.getShop(), "PERM_EMPLOYMENT_ACTION");
         validateUpdateRequest(employmentRequest);
         if (employment.getStatus() == EmploymentStatus.TERMINATED) {
             throw new InvalidStatusException("quan hệ nhân viên-cửa hàng");
@@ -127,7 +127,7 @@ public class EmploymentServiceImplement implements EmploymentService {
         EmploymentEntity employment = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Quan hệ nhân viên-cửa hàng"));
 
-        authorizationService.checkOwnerOrPermissionInShop(employment.getShop(), "PERM_EMPLOYMENT_TERMINATE");
+        authorizationService.checkOwnerOrPermissionInShop(employment.getShop(), "PERM_EMPLOYMENT_ACTION");
         if (employment.getStatus() != EmploymentStatus.ACTIVE) {
             throw new ValidateException(
                     "Quan hệ làm việc đã kết thúc"
@@ -161,7 +161,7 @@ public class EmploymentServiceImplement implements EmploymentService {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
 
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_EMPLOYMENT_CREATE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_EMPLOYMENT_ACTION");
         //kiểm tra xem đã có employment nào đang active của userId và shopId không
         if (repository.existsByUserIdAndShopIdAndStatus(userId, shopId, EmploymentStatus.ACTIVE)) {
             throw new ValidateException("Nhân viên này đang làm tại cửa hàng");

@@ -38,7 +38,7 @@ public class PrinterServiceImplement implements PrinterService {
     public PrinterResponse create(PrinterRequest request, Long shopId) {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_PRINTER_CREATE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_PRINTER_ACTION");
         validateRequest(request);
         HostDeviceEntity hostDevice = hostDeviceRepository.findByShop_IdAndStatus(shopId, HostDeviceStatus.READY);
         if (hostDevice == null) {
@@ -61,7 +61,7 @@ public class PrinterServiceImplement implements PrinterService {
     public String getAllSystemNameByShopId(Long shopId) {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_PRINTER_SYSTEM_VIEW");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_PRINTER_ACTION");
         HostDeviceEntity hostDevice = hostDeviceRepository.findByShop_IdAndStatus(shopId,HostDeviceStatus.READY);
         if (hostDevice == null) {
             throw new ValidateException("Shop chưa đăng ký máy chủ");
@@ -79,7 +79,7 @@ public class PrinterServiceImplement implements PrinterService {
     public void deleteById(Long id) {
         PrinterEntity printer = repository.findById(id).orElseThrow(() -> new NotFoundException("Máy in"));
         authorizationService.checkOwnerOrPermissionInShop(printer.getHostDevice().getShop(),
-                "PERM_PRINTER_CREATE");
+                "PERM_PRINTER_ACTION");
         repository.deleteById(id);
     }
 

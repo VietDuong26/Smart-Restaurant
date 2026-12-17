@@ -31,7 +31,7 @@ public class WorkScheduleController {
 
     @PostMapping("/{shopId}")
     @Operation(summary = "Xếp lịch làm  theo ngày")
-    @PreAuthorize("hasAuthority('PERM_WORK_SCHEDULE_CREATE')")
+    @PreAuthorize("hasAuthority('PERM_WORK_SCHEDULE_ACTION')")
     ResponseEntity<ApiResponse<List<WorkScheduleResponse>>> create(
             @PathVariable Long shopId,
             @RequestParam LocalDate date,
@@ -47,7 +47,7 @@ public class WorkScheduleController {
 
     @PatchMapping("/{shopId}")
     @Operation(summary = "Sửa lịch làm theo ngày của 1 nhân viên")
-    @PreAuthorize("hasAuthority('PERM_WORK_SCHEDULE_UPDATE')")
+    @PreAuthorize("hasAuthority('PERM_WORK_SCHEDULE_ACTION')")
     ResponseEntity<ApiResponse<WorkScheduleResponse>> update(
             @PathVariable Long shopId,
             @RequestParam Long workScheduleId,
@@ -63,7 +63,7 @@ public class WorkScheduleController {
 
     @DeleteMapping("/{workScheduleId}")
     @Operation(summary = "Xóa lịch làm của nhân viên theo id")
-    @PreAuthorize("hasAuthority('PERM_WORK_SCHEDULE_DELETE')")
+    @PreAuthorize("hasAuthority('PERM_WORK_SCHEDULE_ACTION')")
     ResponseEntity<ApiResponse<Void>> delete(
             @PathVariable Long workScheduleId
     ) {
@@ -136,7 +136,7 @@ public class WorkScheduleController {
 
     @PostMapping("/{shopId}/update-attendance-status/{employmentId}")
     @Operation(summary = "Duyệt hoặc từ chối công theo danh sách công của nhân viên")
-    @PreAuthorize("hasAuthority('PERM_WORK_SCHEDULE_UPDATE_STATUS')")
+    @PreAuthorize("hasAuthority('PERM_WORK_SCHEDULE_ACTION')")
     ResponseEntity<ApiResponse<List<WorkScheduleAttendanceResponse>>> updateAttendanceStatus(
             @PathVariable Long shopId,
             @RequestBody List<WorkScheduleActionRequest> requests,

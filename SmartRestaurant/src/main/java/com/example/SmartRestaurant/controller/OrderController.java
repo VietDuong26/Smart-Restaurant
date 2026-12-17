@@ -29,7 +29,7 @@ public class OrderController {
     @PostMapping("/{shopId}")
     @Operation(summary = "Tạo đơn hàng hoặc thêm món")
     //dành cho user có quyền trong quán
-    @PreAuthorize("hasAuthority('PERM_ORDER_CREATE')")
+    @PreAuthorize("hasAuthority('PERM_ORDER_ACTION')")
     public ResponseEntity<ApiResponse<OrderResponse>> create(
             @PathVariable Long shopId,
             @RequestBody OrderRequest request
@@ -46,7 +46,7 @@ public class OrderController {
 
     @DeleteMapping("/{shopId}")
     @Operation(summary = "Xóa món khỏi đơn hàng")
-    @PreAuthorize("hasAuthority('PERM_ORDER_ITEM_DELETE')")
+    @PreAuthorize("hasAuthority('PERM_ORDER_ACTION')")
     public ResponseEntity<ApiResponse<Void>> deleteItems(
             @PathVariable Long shopId,
             @RequestBody OrderItemDeleteRequest request
@@ -93,7 +93,7 @@ public class OrderController {
 
     @PostMapping("/{shopId}/merge-table")
     @Operation(summary = "Gộp bàn")
-    @PreAuthorize("hasAuthority('PERM_ORDER_TABLE_MERGE')")
+    @PreAuthorize("hasAuthority('PERM_ORDER_TABLE_ACTION')")
     public ResponseEntity<ApiResponse<Void>> mergeOrderTable(
             @PathVariable Long shopId,
             @RequestParam Long fromId,
@@ -110,7 +110,7 @@ public class OrderController {
 
     @PostMapping("/{shopId}/move-table")
     @Operation(summary = "Chuyển bàn")
-    @PreAuthorize("hasAuthority('PERM_ORDER_TABLE_MOVE')")
+    @PreAuthorize("hasAuthority('PERM_ORDER_TABLE_ACTION')")
     public ResponseEntity<ApiResponse<Void>> moveOrderTable(
             @PathVariable Long shopId,
             @RequestParam Long fromId,

@@ -20,9 +20,15 @@ public interface IngredientRepository extends JpaRepository<IngredientEntity, Lo
 
     boolean existsByNameAndShopIdAndIdNot(String name, Long shopId, Long id);
 
-    Page<IngredientEntity> findAllByShopId(Long shopId, Pageable pageable);
+    @Query("select i from IngredientEntity i " +
+            "where i.shop.id=:shop_id " +
+            "order by i.minStock-i.currentStock desc")
+    Page<IngredientEntity> findAllByShopId(@Param("shop_id") Long shopId, Pageable pageable);
 
-    Page<IngredientEntity> findAllByShopIdAndStatus(Long shopId, IngredientStatus status, Pageable pageable);
+    @Query("select i from IngredientEntity i " +
+            "where i.shop.id=:id and i.status=:status " +
+            "order by i.minStock-i.currentStock  desc")
+    Page<IngredientEntity> findAllByShopIdAndStatus(@Param("shop_id") Long shopId, @Param("status") IngredientStatus status, Pageable pageable);
 
     Set<IngredientEntity> findAllByIdInAndShopId(Set<Long> ingredientIds, Long shopId);
 

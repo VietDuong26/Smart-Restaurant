@@ -29,7 +29,7 @@ public class ProductController {
 
     @PostMapping(value = "/{categoryId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @Operation(summary = "Tạo sản phẩm")
-    @PreAuthorize("hasAuthority('PERM_PRODUCT_CREATE')")
+    @PreAuthorize("hasAuthority('PERM_PRODUCT_ACTION')")
     public ResponseEntity<ApiResponse<ProductResponse>> create(
             @PathVariable Long categoryId,
             @ModelAttribute ProductRequest request
@@ -75,7 +75,7 @@ public class ProductController {
 
     @PutMapping(value = "/{productId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @Operation(summary = "Sửa thông tin sản phẩm")
-    @PreAuthorize("hasAuthority('PERM_PRODUCT_UPDATE')")
+    @PreAuthorize("hasAuthority('PERM_PRODUCT_ACTION')")
     public ResponseEntity<ApiResponse<ProductResponse>> update(
             @PathVariable Long productId,
             @ModelAttribute ProductRequest request
@@ -90,7 +90,7 @@ public class ProductController {
 
     @DeleteMapping("/{productId}")
     @Operation(summary = "Xóa sản phẩm")
-    @PreAuthorize("hasAuthority('PERM_PRODUCT_DELETE')")
+    @PreAuthorize("hasAuthority('PERM_PRODUCT_ACTION')")
     public ResponseEntity<ApiResponse<Void>> delete(
             @PathVariable Long productId
     ) {
@@ -105,7 +105,7 @@ public class ProductController {
 
     @PatchMapping("/{productId}/activate")
     @Operation(summary = "Đăng bán lại sản phẩm")
-    @PreAuthorize("hasAuthority('PERM_PRODUCT_ACTIVATE')")
+    @PreAuthorize("hasAuthority('PERM_PRODUCT_ACTION')")
     public ResponseEntity<ApiResponse<Void>> activate(
             @PathVariable Long productId
     ) {

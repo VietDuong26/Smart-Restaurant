@@ -30,7 +30,7 @@ public class InventoryDocumentController {
 
     @PostMapping("/{shopId}")
     @Operation(summary = "Tạo phiếu")
-    @PreAuthorize("hasAuthority('PERM_INVENTORY_CREATE')")
+    @PreAuthorize("hasAuthority('PERM_INVENTORY_ACTION')")
     ResponseEntity<ApiResponse<InventoryDocumentResponse>> create(
             @PathVariable Long shopId,
             @RequestBody InventoryDocumentRequest request
@@ -45,7 +45,7 @@ public class InventoryDocumentController {
 
     @PutMapping("/{shopId}/approve")
     @Operation(summary = "Duyệt phiếu")
-    @PreAuthorize("hasAuthority('PERM_INVENTORY_APPROVE')")
+    @PreAuthorize("hasAuthority('PERM_INVENTORY_ACTION')")
     ResponseEntity<ApiResponse<InventoryDocumentResponse>> approve(
             @PathVariable Long shopId,
             @RequestBody InventoryDocumentApproveRequest request
@@ -60,7 +60,7 @@ public class InventoryDocumentController {
 
     @PutMapping("/{shopId}/reject")
     @Operation(summary = "Từ chối phiếu")
-    @PreAuthorize("hasAuthority('PERM_INVENTORY_REJECT')")
+    @PreAuthorize("hasAuthority('PERM_INVENTORY_ACTION')")
     ResponseEntity<ApiResponse<InventoryDocumentResponse>> reject(
             @PathVariable Long shopId,
             @RequestBody InventoryDocumentRejectRequest request

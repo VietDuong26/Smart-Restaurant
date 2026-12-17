@@ -54,7 +54,7 @@ public class InventoryDocumentServiceImplement implements InventoryDocumentServi
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
 
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_INVENTORY_CREATE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_INVENTORY_ACTION");
         validateRequest(request);
         InventoryDocumentEntity documentEntity = mapper.toEntity(request);
         documentEntity.setCreatedBy(currentUserProvider.getCurrentUser().getUser());
@@ -70,7 +70,7 @@ public class InventoryDocumentServiceImplement implements InventoryDocumentServi
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Của hàng"));
 
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_INVENTORY_APPROVE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_INVENTORY_ACTION");
         validateApproveRequest(request);
         InventoryDocumentEntity documentEntity = repository.findById(request.getId())
                 .orElseThrow(() -> new NotFoundException("Phiếu vật tư"));
@@ -118,7 +118,7 @@ public class InventoryDocumentServiceImplement implements InventoryDocumentServi
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Shop"));
 
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_INVENTORY_REJECT");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_INVENTORY_ACTION");
         validateRejectRequest(request);
         InventoryDocumentEntity documentEntity = repository.findById(request.getId())
                 .orElseThrow(() -> new NotFoundException("Phiếu vật tư"));

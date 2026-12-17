@@ -33,97 +33,69 @@ public class InitConfig {
 
     List<String> permissions = List.of(
             //SHOP
-            "PERM_SHOP_SET_LOCATION",
             "PERM_SHOP_VIEW",
+            "PERM_SHOP_ACTION",
 
             //AREA
             "PERM_AREA_VIEW",
-            "PERM_AREA_CREATE",
-            "PERM_AREA_UPDATE",
-            "PERM_AREA_DELETE",
-            "PERM_AREA_ACTIVATE",
+            "PERM_AREA_ACTION",
 
             //TABLE
             "PERM_TABLE_VIEW",
-            "PERM_TABLE_CREATE",
-            "PERM_TABLE_UPDATE",
-            "PERM_TABLE_DELETE",
-            "PERM_TABLE_ACTIVATE",
+            "PERM_TABLE_ACTION",
 
             //CATEGORY
             "PERM_CATEGORY_VIEW",
-            "PERM_CATEGORY_CREATE",
-            "PERM_CATEGORY_UPDATE",
-            "PERM_CATEGORY_DELETE",
-            "PERM_CATEGORY_ACTIVATE",
+            "PERM_CATEGORY_ACTION",
 
             //PRODUCT
             "PERM_PRODUCT_VIEW",
-            "PERM_PRODUCT_CREATE",
-            "PERM_PRODUCT_UPDATE",
-            "PERM_PRODUCT_DELETE",
-            "PERM_PRODUCT_ACTIVATE",
+            "PERM_PRODUCT_ACTION",
 
             //RECIPE
             "PERM_RECIPE_INGREDIENT_VIEW",
-            "PERM_RECIPE_INGREDIENT_CREATE",
-            "PERM_RECIPE_INGREDIENT_UPDATE",
-            "PERM_RECIPE_INGREDIENT_DELETE",
+            "PERM_RECIPE_INGREDIENT_ACTION",
 
             //INGREDIENT
             "PERM_INGREDIENT_VIEW",
-            "PERM_INGREDIENT_CREATE",
-            "PERM_INGREDIENT_UPDATE",
-            "PERM_INGREDIENT_DELETE",
-            "PERM_INGREDIENT_ACTIVATE",
+            "PERM_INGREDIENT_ACTION",
 
             //EMPLOYMENT
             "PERM_EMPLOYMENT_VIEW",
-            "PERM_EMPLOYMENT_CREATE",
-            "PERM_EMPLOYMENT_UPDATE",
-            "PERM_EMPLOYMENT_TERMINATE",
+            "PERM_EMPLOYMENT_ACTION",
 
             //INVENTORY
             "PERM_INVENTORY_VIEW",
-            "PERM_INVENTORY_CREATE",
-            "PERM_INVENTORY_APPROVE",
-            "PERM_INVENTORY_REJECT",
+            "PERM_INVENTORY_ACTION",
 
             //SHIFT
             "PERM_SHIFT_VIEW",
-            "PERM_SHIFT_CREATE",
-            "PERM_SHIFT_UPDATE",
-            "PERM_SHIFT_DELETE",
-            "PERM_SHIFT_ACTIVATE",
+            "PERM_SHIFT_ACTION",
 
             //WORK_SCHEDULE
-            "PERM_WORK_SCHEDULE_CREATE",
-            "PERM_WORK_SCHEDULE_UPDATE",
-            "PERM_WORK_SCHEDULE_DELETE",
             "PERM_WORK_SCHEDULE_VIEW",
-            "PERM_WORK_SCHEDULE_UPDATE_STATUS",
+            "PERM_WORK_SCHEDULE_ACTION",
             "PERM_WORK_SCHEDULE_EXPLAIN",
             "PERM_WORK_SCHEDULE_ATTENDANCE_VIEW",
 
             //ORDER
-            "PERM_ORDER_CREATE",
-            "PERM_ORDER_ITEM_DELETE",
             "PERM_ORDER_VIEW",
-            "PERM_ORDER_TABLE_MERGE",
-            "PERM_ORDER_TABLE_MOVE",
+            "PERM_ORDER_ACTION",
             "PERM_ORDER_PAYMENT",
             "PERM_ORDER_PRINT",
+            "PERM_ORDER_TABLE_ACTION",
 
             //HOST-DEVICE
-            "PERM_HOST_DEVICE_REGISTER",
-            "PERM_HOST_DEVICE_ACTIVATE",
+            "PERM_HOST_DEVICE_ACTION",
+
             //ATTENDANCE
             "PERM_CHECK_ATTENDANCE",
+
             //PRINTER
-            "PERM_PRINTER_CREATE",
-            "PERM_PRINTER_SYSTEM_VIEW",
+            "PERM_PRINTER_VIEW",
+            "PERM_PRINTER_ACTION",
             "PERM_PRINTER_TEST_PRINT",
-            "PERM_PRINTER_DELETE",
+
             //DASHBOARD
             "PERM_DASHBOARD_OVERVIEW"
     );

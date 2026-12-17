@@ -163,7 +163,7 @@ public class ShopServiceImplement implements ShopService {
     public ShopResponse setLocation(Long shopId, ShopLocationRequest request) {
         ShopEntity shop = repository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_SHOP_SET_LOCATION");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_SHOP_ACTION");
         validateShopLocationRequest(request);
         shop.setLongitude(request.getLongitude());
         shop.setLatitude(request.getLatitude());

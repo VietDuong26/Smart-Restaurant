@@ -35,7 +35,7 @@ public class HostDeviceServiceImplement implements HostDeviceService {
     public HostDeviceResponse create(Long shopId, HostDeviceRequest request) {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_HOST_DEVICE_REGISTER");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_HOST_DEVICE_ACTION");
         HostDeviceEntity hostDevice = repository.findByShop_Id(shopId);
         if (hostDevice != null) {
             repository.delete(hostDevice);
@@ -56,7 +56,7 @@ public class HostDeviceServiceImplement implements HostDeviceService {
     public HostDeviceResponse activate(Long hostDeviceId) {
         HostDeviceEntity hostDevice=repository.findById(hostDeviceId)
                 .orElseThrow(()->new NotFoundException("Máy chủ"));
-        authorizationService.checkOwnerOrPermissionInShop(hostDevice.getShop(),"PERM_HOST_DEVICE_ACTIVATE");
+        authorizationService.checkOwnerOrPermissionInShop(hostDevice.getShop(),"PERM_HOST_DEVICE_ACTION");
         if(!hostDevice.getStatus().equals(HostDeviceStatus.PENDING)){
             throw new InvalidStatusException("máy chủ");
         }

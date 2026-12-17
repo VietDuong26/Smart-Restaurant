@@ -17,11 +17,11 @@ public class PrintJobEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "host_device_id")
     private HostDeviceEntity hostDevice;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "printer_id")
     private PrinterEntity printer;
 

@@ -25,7 +25,7 @@ public class PrinterController {
 
     @GetMapping("/host/{shopId}")
     @Operation(summary = "Tìm các máy in usb tại máy chủ hiện tại")
-    @PreAuthorize("hasAuthority('PERM_PRINTER_SYSTEM_VIEW')")
+    @PreAuthorize("hasAuthority('PERM_PRINTER_ACTION')")
     public ResponseEntity<ApiResponse<String>> getAllByHostId(@PathVariable Long shopId) {
         return ResponseEntity.status(200).body(new ApiResponse<>(200,
                 "Thành công",
@@ -35,7 +35,7 @@ public class PrinterController {
 
     @PostMapping("/{shopId}")
     @Operation(summary = "Đăng ký máy in nhiệt")
-    @PreAuthorize("hasAuthority('PERM_PRINTER_CREATE')")
+    @PreAuthorize("hasAuthority('PERM_PRINTER_ACTION')")
     public ResponseEntity<ApiResponse<PrinterResponse>> create(@PathVariable Long shopId, @RequestBody PrinterRequest request) {
 
         return ResponseEntity.status(201).body(new ApiResponse<>(201,
@@ -46,7 +46,7 @@ public class PrinterController {
 
     @DeleteMapping("/{printerId}")
     @Operation(summary = "Xóa máy in nhiệt")
-    @PreAuthorize("hasAuthority('PERM_PRINTER_DELETE')")
+    @PreAuthorize("hasAuthority('PERM_PRINTER_ACTION')")
     public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long printerId) {
         service.deleteById(printerId);
         return ResponseEntity.status(200).body(new ApiResponse<>(200,

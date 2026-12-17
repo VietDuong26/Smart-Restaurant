@@ -28,7 +28,7 @@ public class CategoryController {
 
     @PostMapping("/{shopId}")
     @Operation(summary = "Tạo danh mục")
-    @PreAuthorize("hasAuthority('PERM_CATEGORY_CREATE')")
+    @PreAuthorize("hasAuthority('PERM_CATEGORY_ACTION')")
     public ResponseEntity<ApiResponse<CategoryResponse>> create(
             @PathVariable Long shopId,
             @RequestBody CategoryRequest request
@@ -74,7 +74,7 @@ public class CategoryController {
 
     @PutMapping("/{categoryId}")
     @Operation(summary = "Sửa thông tin danh mục")
-    @PreAuthorize("hasAuthority('PERM_CATEGORY_UPDATE')")
+    @PreAuthorize("hasAuthority('PERM_CATEGORY_ACTION')")
     public ResponseEntity<ApiResponse<CategoryResponse>> update(
             @PathVariable Long categoryId,
             @RequestBody CategoryRequest request
@@ -89,7 +89,7 @@ public class CategoryController {
 
     @DeleteMapping("/{categoryId}")
     @Operation(summary = "Xóa danh mục")
-    @PreAuthorize("hasAuthority('PERM_CATEGORY_DELETE')")
+    @PreAuthorize("hasAuthority('PERM_CATEGORY_ACTION')")
     public ResponseEntity<ApiResponse<Void>> delete(
             @PathVariable Long categoryId
     ) {
@@ -104,7 +104,7 @@ public class CategoryController {
 
     @PatchMapping("/{categoryId}/activate")
     @Operation(summary = "Bật lại danh mục")
-    @PreAuthorize("hasAuthority('PERM_CATEGORY_ACTIVATE')")
+    @PreAuthorize("hasAuthority('PERM_CATEGORY_ACTION')")
     public ResponseEntity<ApiResponse<Void>> activate(
             @PathVariable Long categoryId
     ) {

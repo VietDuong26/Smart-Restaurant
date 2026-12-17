@@ -28,7 +28,7 @@ public class IngredientController {
 
     @PostMapping("/{shopId}")
     @Operation(summary = "Tạo nguyên liệu")
-    @PreAuthorize("hasAuthority('PERM_INGREDIENT_CREATE')")
+    @PreAuthorize("hasAuthority('PERM_INGREDIENT_ACTION')")
     public ResponseEntity<ApiResponse<IngredientResponse>> create(
             @PathVariable Long shopId,
             @RequestBody IngredientRequest request
@@ -74,7 +74,7 @@ public class IngredientController {
 
     @PutMapping("/{ingredientId}")
     @Operation(summary = "Sửa thông tin nguyên liệu")
-    @PreAuthorize("hasAuthority('PERM_INGREDIENT_UPDATE')")
+    @PreAuthorize("hasAuthority('PERM_INGREDIENT_ACTION')")
     public ResponseEntity<ApiResponse<IngredientResponse>> update(
             @PathVariable Long ingredientId,
             @RequestBody IngredientRequest request
@@ -89,7 +89,7 @@ public class IngredientController {
 
     @DeleteMapping("/{ingredientId}")
     @Operation(summary = "Xóa nguyên liệu")
-    @PreAuthorize("hasAuthority('PERM_INGREDIENT_DELETE')")
+    @PreAuthorize("hasAuthority('PERM_INGREDIENT_ACTION')")
     public ResponseEntity<ApiResponse<Void>> delete(
             @PathVariable Long ingredientId
     ) {
@@ -104,7 +104,7 @@ public class IngredientController {
 
     @PatchMapping("/{ingredientId}/activate")
     @Operation(summary = "Bật lại nguyên liệu")
-    @PreAuthorize("hasAuthority('PERM_INGREDIENT_ACTIVATE')")
+    @PreAuthorize("hasAuthority('PERM_INGREDIENT_ACTION')")
     public ResponseEntity<ApiResponse<Void>> activate(
             @PathVariable Long ingredientId
     ) {

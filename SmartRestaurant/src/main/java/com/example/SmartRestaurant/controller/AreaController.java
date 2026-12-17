@@ -28,7 +28,7 @@ public class AreaController {
 
     @PostMapping("/{shopId}")
     @Operation(summary = "Tạo khu vực")
-    @PreAuthorize("hasAuthority('PERM_AREA_CREATE')")
+    @PreAuthorize("hasAuthority('PERM_AREA_ACTION')")
     public ResponseEntity<ApiResponse<AreaResponse>> create(
             @PathVariable Long shopId,
             @RequestBody AreaRequest request
@@ -74,7 +74,7 @@ public class AreaController {
 
     @PutMapping("/{areaId}")
     @Operation(summary = "Sửa thông tin khu vực")
-    @PreAuthorize("hasAuthority('PERM_AREA_UPDATE')")
+    @PreAuthorize("hasAuthority('PERM_AREA_ACTION')")
     public ResponseEntity<ApiResponse<AreaResponse>> update(
             @PathVariable Long areaId,
             @RequestBody AreaRequest request
@@ -89,7 +89,7 @@ public class AreaController {
 
     @DeleteMapping("/{areaId}")
     @Operation(summary = "Xóa khu vực")
-    @PreAuthorize("hasAuthority('PERM_AREA_DELETE')")
+    @PreAuthorize("hasAuthority('PERM_AREA_ACTION')")
     public ResponseEntity<ApiResponse<Void>> delete(
             @PathVariable Long areaId
     ) {
@@ -104,7 +104,7 @@ public class AreaController {
 
     @PatchMapping("/{areaId}/activate")
     @Operation(summary = "Bật lại khu vực")
-    @PreAuthorize("hasAuthority('PERM_AREA_ACTIVATE')")
+    @PreAuthorize("hasAuthority('PERM_AREA_ACTION')")
     public ResponseEntity<ApiResponse<Void>> activate(
             @PathVariable Long areaId
     ) {

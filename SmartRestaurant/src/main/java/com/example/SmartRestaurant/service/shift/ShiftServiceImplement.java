@@ -35,7 +35,7 @@ public class ShiftServiceImplement implements ShiftService {
     public ShiftResponse create(ShiftRequest shiftRequest, Long parentId) {
         ShopEntity shop = shopRepository.findById(parentId)
                 .orElseThrow(() -> new NotFoundException("Cừa hàng"));
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_SHIFT_CREATE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_SHIFT_ACTION");
         validateRequest(shiftRequest);
         ShiftEntity shift = mapper.toEntity(shiftRequest);
         shift.setShop(shop);
@@ -47,7 +47,7 @@ public class ShiftServiceImplement implements ShiftService {
     public ShiftResponse update(Long id, ShiftRequest shiftRequest) {
         ShiftEntity shift = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Ca làm"));
-        authorizationService.checkOwnerOrPermissionInShop(shift.getShop(), "PERM_SHIFT_UPDATE");
+        authorizationService.checkOwnerOrPermissionInShop(shift.getShop(), "PERM_SHIFT_ACTION");
         validateRequest(shiftRequest);
         shift.setStartTime(shiftRequest.getStartTime());
         shift.setEndTime(shiftRequest.getEndTime());
@@ -59,7 +59,7 @@ public class ShiftServiceImplement implements ShiftService {
     public void delete(Long id) {
         ShiftEntity shift = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Ca làm"));
-        authorizationService.checkOwnerOrPermissionInShop(shift.getShop(), "PERM_SHIFT_DELETE");
+        authorizationService.checkOwnerOrPermissionInShop(shift.getShop(), "PERM_SHIFT_ACTION");
         if (shift.getStatus() != ShiftStatus.ACTIVE) {
             throw new InvalidStatusException("ca làm");
         }
@@ -87,7 +87,7 @@ public class ShiftServiceImplement implements ShiftService {
     public void activate(Long shiftId) {
         ShiftEntity shift = repository.findById(shiftId)
                 .orElseThrow(() -> new NotFoundException("Ca làm"));
-        authorizationService.checkOwnerOrPermissionInShop(shift.getShop(), "PERM_SHIFT_ACTIVATE");
+        authorizationService.checkOwnerOrPermissionInShop(shift.getShop(), "PERM_SHIFT_ACTION");
         if (shift.getStatus() != ShiftStatus.INACTIVE) {
             throw new InvalidStatusException("ca làm");
         }

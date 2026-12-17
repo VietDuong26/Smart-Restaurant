@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @AllArgsConstructor
@@ -22,6 +23,14 @@ public class HostDeviceEntity {
 
     @Enumerated(EnumType.STRING)
     private HostDeviceStatus status;
+
+    @OneToMany(
+            mappedBy = "hostDevice",
+            cascade = CascadeType.REMOVE,
+            orphanRemoval = true
+    )
+    private List<PrinterEntity> printers;
+
 
     @OneToOne
     @JoinColumn(name = "shop_id", nullable = false)

@@ -39,7 +39,7 @@ public class AreaServiceImplement implements AreaService {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
 
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_AREA_CREATE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_AREA_ACTION");
         validateAreaRequest(areaRequest);
         AreaEntity area = mapper.toEntity(areaRequest);
         if (repository.existsByNameAndShopId(area.getName(), shopId)) {
@@ -55,7 +55,7 @@ public class AreaServiceImplement implements AreaService {
         AreaEntity area = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Khu vực"));
 
-        authorizationService.checkOwnerOrPermissionInShop(area.getShop(), "PERM_AREA_UPDATE");
+        authorizationService.checkOwnerOrPermissionInShop(area.getShop(), "PERM_AREA_ACTION");
         validateAreaRequest(areaRequest);
         AreaEntity newArea = mapper.toEntity(areaRequest);
         if (repository.existsByNameAndShopIdAndIdNot(
@@ -74,7 +74,7 @@ public class AreaServiceImplement implements AreaService {
         AreaEntity area = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Khu vực"));
 
-        authorizationService.checkOwnerOrPermissionInShop(area.getShop(), "PERM_AREA_DELETE");
+        authorizationService.checkOwnerOrPermissionInShop(area.getShop(), "PERM_AREA_ACTION");
         if (area.getStatus() != AreaStatus.ACTIVE) {
             throw new InvalidStatusException("khu vực");
         }
@@ -108,7 +108,7 @@ public class AreaServiceImplement implements AreaService {
         AreaEntity area = repository.findById(areaId)
                 .orElseThrow(() -> new NotFoundException("Khu vực"));
 
-        authorizationService.checkOwnerOrPermissionInShop(area.getShop(), "PERM_AREA_ACTIVATE");
+        authorizationService.checkOwnerOrPermissionInShop(area.getShop(), "PERM_AREA_ACTION");
         if (area.getStatus() != AreaStatus.INACTIVE) {
             throw new InvalidStatusException("khu vực");
         }

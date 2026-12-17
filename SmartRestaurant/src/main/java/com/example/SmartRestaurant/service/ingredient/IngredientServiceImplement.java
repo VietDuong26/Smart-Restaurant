@@ -40,7 +40,7 @@ public class IngredientServiceImplement implements IngredientService {
         ShopEntity shop = shopRepository.findById(parentId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
 
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_INGREDIENT_CREATE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_INGREDIENT_ACTION");
         validateIngredientRequest(request);
 
         IngredientEntity ingredient = mapper.toEntity(request);
@@ -61,7 +61,7 @@ public class IngredientServiceImplement implements IngredientService {
         IngredientEntity ingredient = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Nguyên liệu"));
 
-        authorizationService.checkOwnerOrPermissionInShop(ingredient.getShop(), "PERM_INGREDIENT_UPDATE");
+        authorizationService.checkOwnerOrPermissionInShop(ingredient.getShop(), "PERM_INGREDIENT_ACTION");
         validateIngredientRequest(request);
         IngredientEntity newIngredient = mapper.toEntity(request);
         if (repository.existsByNameAndShopIdAndIdNot(
@@ -85,7 +85,7 @@ public class IngredientServiceImplement implements IngredientService {
         IngredientEntity ingredient = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Nguyên liệu"));
 
-        authorizationService.checkOwnerOrPermissionInShop(ingredient.getShop(), "PERM_INGREDIENT_DELETE");
+        authorizationService.checkOwnerOrPermissionInShop(ingredient.getShop(), "PERM_INGREDIENT_ACTION");
         if (ingredient.getStatus() != IngredientStatus.ACTIVE) {
             throw new InvalidStatusException("nguyên liệu");
         }
@@ -119,7 +119,7 @@ public class IngredientServiceImplement implements IngredientService {
         IngredientEntity ingredient = repository.findById(ingredientId)
                 .orElseThrow(() -> new NotFoundException("Nguyên liệu"));
 
-        authorizationService.checkOwnerOrPermissionInShop(ingredient.getShop(), "PERM_INGREDIENT_ACTIVATE");
+        authorizationService.checkOwnerOrPermissionInShop(ingredient.getShop(), "PERM_INGREDIENT_ACTION");
         if (ingredient.getStatus() != IngredientStatus.INACTIVE) {
             throw new InvalidStatusException("nguyên liệu");
         }

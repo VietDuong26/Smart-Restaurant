@@ -84,7 +84,7 @@ public class ShopController {
 
     @PutMapping("/{shopId}/location")
     @Operation(summary = "Người dùng chọn địa chỉ cho shop trên bản đồ thật")
-    @PreAuthorize("hasRole('OWNER') and hasAuthority('PERM_SHOP_SET_LOCATION')")
+    @PreAuthorize("hasRole('OWNER') and hasAuthority('PERM_SHOP_ACTION')")
     public ResponseEntity<ApiResponse<ShopResponse>> setLocation(
             @PathVariable Long shopId,
             @RequestBody ShopLocationRequest request

@@ -28,7 +28,7 @@ public class ShiftController {
 
     @PostMapping("/{shopId}")
     @Operation(summary = "Tạo ca làm")
-    @PreAuthorize("hasAuthority('PERM_SHIFT_CREATE')")
+    @PreAuthorize("hasAuthority('PERM_SHIFT_ACTION')")
     public ResponseEntity<ApiResponse<ShiftResponse>> create(
             @PathVariable Long shopId,
             @RequestBody ShiftRequest request
@@ -74,7 +74,7 @@ public class ShiftController {
 
     @PutMapping("/{shiftId}")
     @Operation(summary = "Sửa thông tin ca làm")
-    @PreAuthorize("hasAuthority('PERM_SHIFT_UPDATE')")
+    @PreAuthorize("hasAuthority('PERM_SHIFT_ACTION')")
     public ResponseEntity<ApiResponse<ShiftResponse>> update(
             @PathVariable Long shiftId,
             @RequestBody ShiftRequest request
@@ -89,7 +89,7 @@ public class ShiftController {
 
     @DeleteMapping("/{shiftId}")
     @Operation(summary = "Xóa ca làm")
-    @PreAuthorize("hasAuthority('PERM_SHIFT_DELETE')")
+    @PreAuthorize("hasAuthority('PERM_SHIFT_ACTION')")
     public ResponseEntity<ApiResponse<Void>> delete(
             @PathVariable Long shiftId
     ) {
@@ -104,7 +104,7 @@ public class ShiftController {
 
     @PatchMapping("/{shiftId}/activate")
     @Operation(summary = "Bật lại ca làm")
-    @PreAuthorize("hasAuthority('PERM_SHIFT_ACTIVATE')")
+    @PreAuthorize("hasAuthority('PERM_SHIFT_ACTION')")
     public ResponseEntity<ApiResponse<Void>> activate(
             @PathVariable Long shiftId
     ) {

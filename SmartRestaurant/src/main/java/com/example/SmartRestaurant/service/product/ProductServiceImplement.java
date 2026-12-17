@@ -43,7 +43,7 @@ public class ProductServiceImplement implements ProductService {
     public ProductResponse create(ProductRequest productRequest, Long parentId) {
         CategoryEntity category = categoryRepository.findById(parentId)
                 .orElseThrow(() -> new NotFoundException("Danh mục"));
-        authorizationService.checkOwnerOrPermissionInShop(category.getShop(), "PERM_PRODUCT_CREATE");
+        authorizationService.checkOwnerOrPermissionInShop(category.getShop(), "PERM_PRODUCT_ACTION");
         validateProductRequest(productRequest);
 
         ProductEntity product = mapper.toEntity(productRequest);
@@ -68,7 +68,7 @@ public class ProductServiceImplement implements ProductService {
         ProductEntity product = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Sản phẩm"));
 
-        authorizationService.checkOwnerOrPermissionInShop(product.getCategory().getShop(), "PERM_PRODUCT_UPDATE");
+        authorizationService.checkOwnerOrPermissionInShop(product.getCategory().getShop(), "PERM_PRODUCT_ACTION");
         validateProductRequest(productRequest);
         ProductEntity newProduct = mapper.toEntity(productRequest);
         if (repository.existsByNameAndCategoryIdAndIdNot(
@@ -91,7 +91,7 @@ public class ProductServiceImplement implements ProductService {
         ProductEntity product = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Sản phẩm"));
 
-        authorizationService.checkOwnerOrPermissionInShop(product.getCategory().getShop(), "PERM_PRODUCT_DELETE");
+        authorizationService.checkOwnerOrPermissionInShop(product.getCategory().getShop(), "PERM_PRODUCT_ACTION");
         if (product.getStatus() != ProductStatus.ACTIVE) {
             throw new InvalidStatusException("sản phẩm");
         }
@@ -125,7 +125,7 @@ public class ProductServiceImplement implements ProductService {
         ProductEntity product = repository.findById(productId)
                 .orElseThrow(() -> new NotFoundException("Sản phẩm"));
 
-        authorizationService.checkOwnerOrPermissionInShop(product.getCategory().getShop(), "PERM_PRODUCT_ACTIVATE");
+        authorizationService.checkOwnerOrPermissionInShop(product.getCategory().getShop(), "PERM_PRODUCT_ACTION");
         if (product.getStatus() != ProductStatus.INACTIVE) {
             throw new InvalidStatusException("sản phẩm");
         }

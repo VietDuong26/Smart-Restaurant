@@ -38,7 +38,7 @@ public class TableServiceImplement implements TableService {
         AreaEntity area = areaRepository.findById(parentId)
                 .orElseThrow(() -> new NotFoundException("Khu vực"));
 
-        authorizationService.checkOwnerOrPermissionInShop(area.getShop(), "PERM_TABLE_CREATE");
+        authorizationService.checkOwnerOrPermissionInShop(area.getShop(), "PERM_TABLE_ACTION");
         validateTableRequest(tableRequest);
 
         TableEntity table = mapper.toEntity(tableRequest);
@@ -55,7 +55,7 @@ public class TableServiceImplement implements TableService {
         TableEntity table = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Bàn"));
 
-        authorizationService.checkOwnerOrPermissionInShop(table.getArea().getShop(), "PERM_TABLE_UPDATE");
+        authorizationService.checkOwnerOrPermissionInShop(table.getArea().getShop(), "PERM_TABLE_ACTION");
         validateTableRequest(tableRequest);
         TableEntity newTable = mapper.toEntity(tableRequest);
         if (repository.existsByNameAndAreaIdAndIdNot(
@@ -74,7 +74,7 @@ public class TableServiceImplement implements TableService {
         TableEntity table = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Bàn"));
 
-        authorizationService.checkOwnerOrPermissionInShop(table.getArea().getShop(), "PERM_TABLE_DELETE");
+        authorizationService.checkOwnerOrPermissionInShop(table.getArea().getShop(), "PERM_TABLE_ACTION");
         if (table.getStatus() != TableStatus.ACTIVE) {
             throw new InvalidStatusException("bàn");
         }
@@ -108,7 +108,7 @@ public class TableServiceImplement implements TableService {
         TableEntity table = repository.findById(tableId)
                 .orElseThrow(() -> new NotFoundException("Bàn"));
 
-        authorizationService.checkOwnerOrPermissionInShop(table.getArea().getShop(), "PERM_TABLE_ACTIVATE");
+        authorizationService.checkOwnerOrPermissionInShop(table.getArea().getShop(), "PERM_TABLE_ACTION");
         if (table.getStatus() != TableStatus.INACTIVE) {
             throw new InvalidStatusException("bàn");
         }

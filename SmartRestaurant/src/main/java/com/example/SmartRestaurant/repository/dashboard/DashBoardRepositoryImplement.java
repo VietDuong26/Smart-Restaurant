@@ -332,4 +332,26 @@ public class DashBoardRepositoryImplement implements DashBoardRepository {
                         .build()
                 ).single();
     }
+
+//SET @date= "2026-01-01";
+//SET @toDate="2026-12-31";
+//SET @shop_id=1;
+//SET @ingredient_id=1;
+//DROP TEMPORARY TABLE IF EXISTS temp_dataset;
+//CREATE TEMPORARY TABLE temp_dataset (
+//    date DATE,
+//    ingredient_id BIGINT,
+//    ingredient_name VARCHAR(255),
+//    is_weekend TINYINT,
+//    consumption_lag_1 DECIMAL(15, 2),
+//    consumption_lag_7 DECIMAL(15, 2),
+//    consumption_lag_30 DECIMAL(15, 2),
+//    actual_consumption DECIMAL(15, 2)
+//);
+//call test_loop(@date,@toDate,@shop_id,@ingredient_id);
+//SELECT
+//    *
+//FROM
+//    temp_dataset
+//ORDER BY date;
 }

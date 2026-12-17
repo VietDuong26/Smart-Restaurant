@@ -44,7 +44,7 @@ public class RecipeIngredientServiceImplement implements RecipeIngredientService
                 .orElseThrow(() -> new NotFoundException("Công thức"));
         ShopEntity shop = recipe.getProduct().getCategory().getShop();
 
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_RECIPE_INGREDIENT_CREATE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_RECIPE_INGREDIENT_ACTION");
         //validate request
         validateRecipeIngredientCreate(recipeId, requests);
         //kiểm tra các id này có tồn tại trong shop không
@@ -99,7 +99,7 @@ public class RecipeIngredientServiceImplement implements RecipeIngredientService
                 .orElseThrow(() -> new NotFoundException("Công thức"));
         ShopEntity shop = recipe.getProduct().getCategory().getShop();
 
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_RECIPE_INGREDIENT_UPDATE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_RECIPE_INGREDIENT_ACTION");
         //validate request
         validateRecipeIngredientUpdate(recipeId, requests);
         Set<Long> requestRecipeIngredientId = requests
@@ -135,7 +135,7 @@ public class RecipeIngredientServiceImplement implements RecipeIngredientService
                 .orElseThrow(() -> new NotFoundException("Công thức"));
         ShopEntity shop = recipe.getProduct().getCategory().getShop();
 
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_RECIPE_INGREDIENT_DELETE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_RECIPE_INGREDIENT_ACTION");
         //validate request
         validateRecipeIngredientDelete(recipeId, recipeIngredientIdList);
         Set<Long> requestRecipeIngredientId = new HashSet<>(recipeIngredientIdList);

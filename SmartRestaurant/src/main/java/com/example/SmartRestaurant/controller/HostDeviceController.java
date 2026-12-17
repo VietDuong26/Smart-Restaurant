@@ -25,7 +25,7 @@ public class HostDeviceController {
 
     @PostMapping("/{shopId}/register")
     @Operation(summary = "Đăng ký máy chủ vật lý")
-    @PreAuthorize("hasAuthority('PERM_HOST_DEVICE_REGISTER')")
+    @PreAuthorize("hasAuthority('PERM_HOST_DEVICE_ACTION')")
     ResponseEntity<ApiResponse<HostDeviceResponse>> register(
             @PathVariable Long shopId,
             @RequestBody HostDeviceRequest request
@@ -39,7 +39,7 @@ public class HostDeviceController {
     }
     @PatchMapping("/{hostDeviceId}")
     @Operation(summary = "Khởi động máy chủ vật lý")
-    @PreAuthorize("hasAuthority('PERM_HOST_DEVICE_ACTIVATE')")
+    @PreAuthorize("hasAuthority('PERM_HOST_DEVICE_ACTION')")
     ResponseEntity<ApiResponse<HostDeviceResponse>> activate(
             @PathVariable Long hostDeviceId
     ) {

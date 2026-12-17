@@ -67,7 +67,7 @@ public class OrderServiceImplement implements OrderService {
     public OrderResponse create(OrderRequest request, Long shopId) {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_ORDER_CREATE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_ORDER_ACTION");
         validateOrderRequest(request);
         TableEntity table = tableRepository.findById(request.getTableId())
                 .orElseThrow(() -> new NotFoundException("Bàn"));
@@ -124,7 +124,7 @@ public class OrderServiceImplement implements OrderService {
     public void deleteAll(Long shopId, OrderItemDeleteRequest request) {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_ORDER_ITEM_DELETE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_ORDER_ACTION");
         validateOrderItemDeleteRequest(request);
         TableEntity table = tableRepository.findById(request.getTableId())
                 .orElseThrow(() -> new NotFoundException("Bàn"));
@@ -238,7 +238,7 @@ public class OrderServiceImplement implements OrderService {
     public void mergeOrderTable(Long shopId, Long fromId, Long toId) {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_ORDER_TABLE_MERGE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_ORDER_TABLE_ACTION");
         if (fromId.equals(toId)) {
             throw new ValidateException("Id bàn nguồn và bàn mục tiêu không được trùng nhau");
         }
@@ -296,7 +296,7 @@ public class OrderServiceImplement implements OrderService {
     public void moveOrderTable(Long shopId, Long fromId, Long toId) {
         ShopEntity shop = shopRepository.findById(shopId)
                 .orElseThrow(() -> new NotFoundException("Cửa hàng"));
-        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_ORDER_TABLE_MOVE");
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_ORDER_TABLE_ACTION");
         if (fromId.equals(toId)) {
             throw new ValidateException("Id bàn nguồn và bàn mục tiêu không được trùng nhau");
         }

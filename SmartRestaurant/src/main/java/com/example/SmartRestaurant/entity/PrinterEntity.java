@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @AllArgsConstructor
@@ -27,9 +28,16 @@ public class PrinterEntity {
     private String ipAddress;
     private Integer port;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "host_device_id")
     private HostDeviceEntity hostDevice;
+
+    @OneToMany(
+            mappedBy = "printer",
+            cascade = CascadeType.REMOVE,
+            orphanRemoval = true
+    )
+    private List<PrintJobEntity> printJobs;
 
     @Enumerated(EnumType.STRING)
     private ConnectionType type;
