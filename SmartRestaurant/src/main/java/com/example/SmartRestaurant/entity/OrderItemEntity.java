@@ -36,7 +36,7 @@ public class OrderItemEntity {
     private ProductEntity product;//sản phẩm gì
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "user_id")
     private UserEntity user;//ai đặt món
 
     @Column(nullable = false, updatable = false)

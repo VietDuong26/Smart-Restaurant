@@ -97,7 +97,9 @@ public class InitConfig {
             "PERM_PRINTER_TEST_PRINT",
 
             //DASHBOARD
-            "PERM_DASHBOARD_OVERVIEW"
+            "PERM_DASHBOARD_OVERVIEW",
+            //XGBOOST
+            "PERM_TOTAL_CONSUMPTION_PREDICT"
     );
     List<String> roles = List.of(
             "ROLE_ADMIN"

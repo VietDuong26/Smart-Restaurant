@@ -1,6 +1,8 @@
 package com.example.SmartRestaurant.repository.dashboard;
 
 
+import com.example.SmartRestaurant.dto.projection.IngredientPredictionDTO;
+import com.example.SmartRestaurant.dto.projection.IngredientTrainingDatasetDTO;
 import com.example.SmartRestaurant.dto.response.*;
 
 import java.time.LocalDate;
@@ -21,4 +23,9 @@ public interface DashBoardRepository {
     List<LowStockIngredientResponse> getLowStockIngredients(Long shopId);
 
     DailyOrdersStatisticsResponse  getDailyOrdersStatistics(Long shopId, LocalDate fromDate, LocalDate toDate);
+
+    List<IngredientTrainingDatasetDTO> getTrainingDataset(Long shopId, LocalDate fromDate, LocalDate toDate, Long ingredientId);
+
+    IngredientPredictionDTO getPredictionData(Long shopId, LocalDate date, Long ingredientId);
+
 }

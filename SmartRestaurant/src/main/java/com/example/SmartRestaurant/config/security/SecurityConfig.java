@@ -35,9 +35,10 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfig() {
         //cấu hình cho phép domain nào được gọi qua be server
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:5173", "http://127.0.0.1:5500"));
+        config.setAllowedOrigins(List.of("http://localhost:5173", "http://127.0.0.1:5174"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
+        config.setAllowCredentials(true);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);//áp dụng với tất cả request
         return source;
@@ -47,7 +48,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtFilter jwtFilter) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
-                .cors(cors -> cors.configurationSource(corsConfig()))
+                .cors(cors -> cors.
+                        configurationSource(corsConfig()))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/v3/api-docs/**"
@@ -59,6 +61,7 @@ public class SecurityConfig {
                                 , "/smart-restaurant/v1/auth/resend-otp"
                                 , "/smart-restaurant/v1/auth/refresh-token"
                                 , "/ws/**"
+                                , "/smart-restaurant/v1/order"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )

@@ -208,7 +208,7 @@ public class OrderServiceImplement implements OrderService {
                 "KITCHEN_ORDER",
                 table.getName(),
                 table.getArea().getName(),
-                currentUserProvider.getCurrentUsername(),
+                "Khách",
                 String.valueOf(order.getCreatedAt()),
                 itemResponses,
                 itemResponses.stream().mapToInt(OrderItemResponse::getQuantity).sum()

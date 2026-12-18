@@ -17,7 +17,5 @@ public class CurrentUserProvider {
         return getCurrentUser().getUser().getId();
     }
 
-    public String getCurrentUsername() {
-        return getCurrentUser().getUser().getName();
-    }
+    public String getCurrentUsername() {return getCurrentUser().getUser().getName();}
 }

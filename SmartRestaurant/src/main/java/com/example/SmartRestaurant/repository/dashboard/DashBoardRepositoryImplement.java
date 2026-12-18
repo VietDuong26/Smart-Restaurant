@@ -1,5 +1,7 @@
 package com.example.SmartRestaurant.repository.dashboard;
 
+import com.example.SmartRestaurant.dto.projection.IngredientPredictionDTO;
+import com.example.SmartRestaurant.dto.projection.IngredientTrainingDatasetDTO;
 import com.example.SmartRestaurant.dto.response.*;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -333,25 +335,102 @@ public class DashBoardRepositoryImplement implements DashBoardRepository {
                 ).single();
     }
 
-//SET @date= "2026-01-01";
-//SET @toDate="2026-12-31";
-//SET @shop_id=1;
-//SET @ingredient_id=1;
-//DROP TEMPORARY TABLE IF EXISTS temp_dataset;
-//CREATE TEMPORARY TABLE temp_dataset (
-//    date DATE,
-//    ingredient_id BIGINT,
-//    ingredient_name VARCHAR(255),
-//    is_weekend TINYINT,
-//    consumption_lag_1 DECIMAL(15, 2),
-//    consumption_lag_7 DECIMAL(15, 2),
-//    consumption_lag_30 DECIMAL(15, 2),
-//    actual_consumption DECIMAL(15, 2)
-//);
-//call test_loop(@date,@toDate,@shop_id,@ingredient_id);
-//SELECT
-//    *
-//FROM
-//    temp_dataset
-//ORDER BY date;
+    @Override
+    public List<IngredientTrainingDatasetDTO> getTrainingDataset(Long shopId, LocalDate fromDate, LocalDate toDate, Long ingredientId) {
+        // 1. Set variables
+        jdbc.sql("SET @date = :fromDate")
+                .param("fromDate", fromDate)
+                .update();
+
+        jdbc.sql("SET @toDate = :toDate")
+                .param("toDate", toDate)
+                .update();
+
+        jdbc.sql("SET @shop_id = :shopId")
+                .param("shopId", shopId)
+                .update();
+
+        jdbc.sql("SET @ingredient_id = :ingredientId")
+                .param("ingredientId", ingredientId)
+                .update();
+
+        // 2. Create temporary table
+        jdbc.sql("DROP TEMPORARY TABLE IF EXISTS temp_dataset")
+                .update();
+
+        jdbc.sql("""
+        CREATE TEMPORARY TABLE temp_dataset (
+            date DATE,
+            is_weekend TINYINT,
+            consumption_lag_1 DECIMAL(15, 2),
+            consumption_lag_7 DECIMAL(15, 2),
+            consumption_lag_30 DECIMAL(15, 2),
+            related_product_quantity_lag_1 INT,
+            actual_consumption DECIMAL(15, 2)
+        )
+        """)
+                .update();
+
+        // 3. Call procedure
+        jdbc.sql("""
+                        CALL sp_get_ingredient_training_dataset(
+                            @date, @toDate, @shop_id, @ingredient_id
+                        )
+                        """)
+                .update();
+
+        // 4. Get dataset
+        return jdbc.sql("""
+        SELECT * FROM temp_dataset ORDER BY date
+        """)
+                .query(IngredientTrainingDatasetDTO.class)
+                .list();
+    }
+
+    @Override
+    public IngredientPredictionDTO getPredictionData(Long shopId, LocalDate date, Long ingredientId) {
+        return jdbc.sql(
+                "SELECT\n" +
+                        "    (case when WEEKDAY(:date) IN (5, 6) THEN 1\n" +
+                        "        ELSE 0\n" +
+                        "    END) AS is_weekend,\n" +
+                        "    get_ingredient_consumption(\n" +
+                        "        subdate(:date,interval 1 day),\n" +
+                        "        :shop_id,\n" +
+                        "        1\n" +
+                        "    ) AS consumption_lag_1,\n" +
+                        "    get_ingredient_consumption(\n" +
+                        "        subdate(:date,interval 7 day),\n" +
+                        "        :shop_id,\n" +
+                        "        1\n" +
+                        "    ) AS consumption_lag_7,\n" +
+                        "    get_ingredient_consumption(\n" +
+                        "        subdate(:date,interval 30 day),\n" +
+                        "        :shop_id,\n" +
+                        "        1\n" +
+                        "    ) AS consumption_lag_30,\n" +
+                        "    (\n" +
+                        "    SELECT COALESCE(SUM(oi.quantity), 0)\n" +
+                        "    FROM tbl_order_item oi\n" +
+                        "    INNER JOIN tbl_order o ON oi.order_id = o.id\n" +
+                        "    INNER JOIN tbl_product p ON oi.product_id = p.id\n" +
+                        "    INNER JOIN tbl_category c ON p.category_id = c.id\n" +
+                        "    INNER JOIN tbl_recipe r ON r.product_id = p.id\n" +
+                        "    INNER JOIN tbl_recipe_ingredient ri ON ri.recipe_id = r.id\n" +
+                        "    WHERE o.paid_at >= DATE_SUB(:date, INTERVAL 1 DAY)\n" +
+                        "      AND o.paid_at < :date\n" +
+                        "      AND c.shop_id = :shop_id\n" +
+                        "      AND ri.ingredient_id = :ingredient_id\n" +
+                        ") AS related_product_quantity_lag_1\n" +
+                        "FROM tbl_ingredient i\n" +
+                        "WHERE i.id = :ingredient_id;"
+        )
+                .param("shop_id",shopId)
+                .param("ingredient_id",ingredientId)
+                .param("date",date)
+                .query(IngredientPredictionDTO.class)
+                .single();
+    }
+
+
 }
