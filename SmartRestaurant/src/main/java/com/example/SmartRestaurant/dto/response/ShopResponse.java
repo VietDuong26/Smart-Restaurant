@@ -19,4 +19,6 @@ public class ShopResponse {
     private LocalTime closeTime;
     private ShopStatus status;
     private String statusReason;
+    private Double longitude;
+    private Double latitude;
 }

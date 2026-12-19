@@ -29,6 +29,12 @@ public class ShopMapper {
                 .statusReason(shop.getStatusReason() == null
                         ? null
                         : shop.getStatusReason())
+                .longitude(shop.getLongitude() == null
+                        ? null
+                        : shop.getLongitude())
+                .latitude(shop.getLatitude() == null
+                        ? null
+                        : shop.getLatitude())
                 .build();
     }
 }
