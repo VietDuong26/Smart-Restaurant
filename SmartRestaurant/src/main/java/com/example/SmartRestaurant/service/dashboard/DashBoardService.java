@@ -7,4 +7,7 @@ import java.util.List;
 
 public interface DashBoardService {
     List<DashBoardDataResponse> overview(Long shopId, DashBoardDataRequest request);
+
+    List<DashBoardDataResponse> overviewAdmin(DashBoardDataRequest request);
+
 }

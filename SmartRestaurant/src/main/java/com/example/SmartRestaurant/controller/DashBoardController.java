@@ -20,11 +20,11 @@ import static com.example.SmartRestaurant.common.Constant.URL;
 @RestController
 @RequiredArgsConstructor
 @FieldDefaults(makeFinal = true, level = AccessLevel.PRIVATE)
-@RequestMapping(URL + "/dashboard")
+@RequestMapping(URL + "/dashboard/overview")
 public class DashBoardController {
     DashBoardService service;
 
-    @PostMapping("/overview/{shopId}")
+    @PostMapping("/{shopId}")
     @Operation(summary = "Báo cáo")
     @PreAuthorize("hasAuthority('PERM_DASHBOARD_OVERVIEW')")
     ResponseEntity<ApiResponse<List<DashBoardDataResponse>>> overview(
@@ -35,6 +35,20 @@ public class DashBoardController {
                 200,
                 "Thành công",
                 service.overview(shopId,request),
+                LocalDateTime.now()
+        ));
+    }
+
+    @GetMapping("/admin")
+    @Operation(summary = "Báo cáo admin")
+    @PreAuthorize("hasRole('ADMIN')")
+    ResponseEntity<ApiResponse<List<DashBoardDataResponse>>> overviewAdmin(
+            @RequestBody DashBoardDataRequest request
+    ) {
+        return ResponseEntity.status(200).body(new ApiResponse<>(
+                200,
+                "Thành công",
+                service.overviewAdmin(request),
                 LocalDateTime.now()
         ));
     }

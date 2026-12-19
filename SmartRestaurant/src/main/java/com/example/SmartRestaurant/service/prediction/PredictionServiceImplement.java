@@ -64,18 +64,16 @@ public class PredictionServiceImplement implements PredictionService {
                         i
                 );
             }
+            LocalDate end = LocalDate.now();
+            LocalDate start = switch (request.getType()) {
+                case WEEK -> end.minusDays(6);
+                case MONTH -> end.minusDays(29);
+                case YEAR -> end.minusDays(364);
+            };
+            int totalDays = (int) ChronoUnit.DAYS.between(start, end) + 1;
+
+            int trainDays = (int) Math.floor(totalDays * 0.8);
             for (Long ingredientId : request.getIngredientIds()) {
-
-                LocalDate end = LocalDate.now();
-                LocalDate start = switch (request.getType()) {
-                    case WEEK -> end.minusDays(6);
-                    case MONTH -> end.minusDays(29);
-                    case YEAR -> end.minusDays(364);
-                };
-                int totalDays = (int) ChronoUnit.DAYS.between(start, end) + 1;
-
-                int trainDays = (int) Math.floor(totalDays * 0.8);
-
                 List<IngredientTrainingDatasetDTO> trainingDataset = repository.getTrainingDataset(
                         shopId,
                         start,
@@ -86,16 +84,11 @@ public class PredictionServiceImplement implements PredictionService {
                         start.plusDays(trainDays),
                         end,
                         ingredientId);
-
                 DMatrix trainingMatrix = createDMatrix(trainingDataset);
                 DMatrix testingMatrix = createDMatrix(testingDataset);
-
-
                 Booster model = trainModel(trainingMatrix,request.getType());
-
                 float[][] predictions = model.predict(testingMatrix);
                 float[] predicted = new float[predictions.length];
-
                 for (int i = 0; i < predictions.length; i++) {
                     predicted[i] = predictions[i][0];
                 }
@@ -180,12 +173,11 @@ public class PredictionServiceImplement implements PredictionService {
 
         Map<String, Object> params = new HashMap<>();
 
-        params.put("objective", "reg:squarederror");
-        params.put("eta", 0.1);
-        params.put("max_depth", 3);
-        params.put("subsample", 0.8);
-        params.put("colsample_bytree", 0.8);
-        params.put("eval_metric", "rmse");
+        params.put("objective", "reg:squarederror");// loss function
+        params.put("eta", 0.1);//learning rate
+        params.put("max_depth", 3);//n estimator
+        params.put("subsample", 1);//sử dụng 100% dữ liệu
+        params.put("colsample_bytree", 1);// sử dụng  100% features
 
         int numRounds = switch(type){
             case WEEK -> 10;

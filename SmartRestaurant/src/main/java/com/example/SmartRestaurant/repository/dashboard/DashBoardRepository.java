@@ -27,5 +27,7 @@ public interface DashBoardRepository {
     List<IngredientTrainingDatasetDTO> getTrainingDataset(Long shopId, LocalDate fromDate, LocalDate toDate, Long ingredientId);
 
     IngredientPredictionDTO getPredictionData(Long shopId, LocalDate date, Long ingredientId);
+    //ADMIN
+    SystemStatisticsResponse getSystemStatistics();
 
 }

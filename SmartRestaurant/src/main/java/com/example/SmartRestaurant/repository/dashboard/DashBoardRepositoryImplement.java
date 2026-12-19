@@ -432,5 +432,10 @@ public class DashBoardRepositoryImplement implements DashBoardRepository {
                 .single();
     }
 
+    @Override
+    public SystemStatisticsResponse getSystemStatistics() {
+        return null;
+    }
+
 
 }

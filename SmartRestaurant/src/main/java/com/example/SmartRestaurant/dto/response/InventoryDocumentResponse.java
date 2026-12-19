@@ -5,6 +5,7 @@ import com.example.SmartRestaurant.common.enums.InventoryDocumentType;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -21,4 +22,5 @@ public class InventoryDocumentResponse {
     private String createdByName;
     private String reviewedBy;
     private LocalDateTime reviewedAt;
+    private List<InventoryDocumentItemResponse> inventoryDocumentItems;
 }

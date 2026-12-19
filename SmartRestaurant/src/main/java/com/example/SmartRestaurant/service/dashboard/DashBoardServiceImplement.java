@@ -102,4 +102,26 @@ public class DashBoardServiceImplement implements DashBoardService {
         }
         return responses;
     }
+
+    @Override
+    public List<DashBoardDataResponse> overviewAdmin(DashBoardDataRequest request) {
+
+        Set<DashBoardReportType> types = new HashSet<>(request.getTypes());
+        if (types.size() != request.getTypes().size()) {
+            throw new ValidateException("Có loại báo cáo bị trùng");
+        }
+        List<DashBoardDataResponse> responses = new ArrayList<>();
+        for (DashBoardReportType type : types) {
+            switch (type) {
+                case SYSTEM_STATISTICS -> {
+                    responses.add(DashBoardDataResponse.builder()
+                            .t(dashBoardRepository.getSystemStatistics())
+                            .type(type)
+                            .build());
+                }
+                default -> throw new NotFoundException("Loại báo cáo");
+            }
+        }
+        return responses;
+    }
 }

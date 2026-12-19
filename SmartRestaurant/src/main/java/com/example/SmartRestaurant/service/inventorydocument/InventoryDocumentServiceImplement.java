@@ -49,6 +49,7 @@ public class InventoryDocumentServiceImplement implements InventoryDocumentServi
     OrderItemRepository orderItemRepository;
     private final IngredientRepository ingredientRepository;
 
+
     @Override
     public InventoryDocumentResponse create(Long shopId, InventoryDocumentRequest request) {
         ShopEntity shop = shopRepository.findById(shopId)
