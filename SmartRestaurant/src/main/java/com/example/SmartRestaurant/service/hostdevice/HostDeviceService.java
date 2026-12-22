@@ -10,4 +10,6 @@ public interface HostDeviceService {
 
     HostDeviceResponse activate(Long hostDeviceId);
 
+    HostDeviceResponse getByShopId(Long shopId);
+
 }

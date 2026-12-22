@@ -26,9 +26,9 @@ public interface IngredientRepository extends JpaRepository<IngredientEntity, Lo
     Page<IngredientEntity> findAllByShopId(@Param("shop_id") Long shopId, Pageable pageable);
 
     @Query("select i from IngredientEntity i " +
-            "where i.shop.id=:id and i.status=:status " +
+            "where i.shop.id=:shop_id and i.status=:status " +
             "order by i.minStock-i.currentStock  desc")
-    Page<IngredientEntity> findAllByShopIdAndStatus(@Param("shop_id") Long shopId, @Param("status") IngredientStatus status, Pageable pageable);
+    Page<IngredientEntity>  findAllByShopIdAndStatus(@Param("shop_id") Long shopId, @Param("status") IngredientStatus status, Pageable pageable);
 
     Set<IngredientEntity> findAllByIdInAndShopId(Set<Long> ingredientIds, Long shopId);
 

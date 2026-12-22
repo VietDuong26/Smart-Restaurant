@@ -64,4 +64,16 @@ public class HostDeviceServiceImplement implements HostDeviceService {
         return mapper.toResponse(repository.save(hostDevice));
     }
 
+    @Override
+    public HostDeviceResponse getByShopId(Long shopId) {
+        ShopEntity shop = shopRepository.findById(shopId)
+                .orElseThrow(() -> new NotFoundException("Cửa hàng"));
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_HOST_DEVICE_ACTION");
+        HostDeviceEntity hostDevice = repository.findByShop_Id(shopId);
+        if(hostDevice==null){
+            throw new NotFoundException("Máy chủ");
+        }
+        return mapper.toResponse(hostDevice);
+    }
+
 }

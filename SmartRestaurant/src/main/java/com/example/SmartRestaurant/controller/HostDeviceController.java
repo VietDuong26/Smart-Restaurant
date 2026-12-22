@@ -50,4 +50,18 @@ public class HostDeviceController {
                 LocalDateTime.now()
         ));
     }
+
+    @GetMapping("/{shopId}")
+    @Operation(summary = "Tìm máy chủ của shop")
+    @PreAuthorize("hasAuthority('PERM_HOST_DEVICE_ACTION')")
+    ResponseEntity<ApiResponse<HostDeviceResponse>> getByShopId(
+            @PathVariable Long shopId
+    ) {
+        return ResponseEntity.status(200).body(new ApiResponse<>(
+                200,
+                "Thành công",
+                service.getByShopId(shopId),
+                LocalDateTime.now()
+        ));
+    }
 }
