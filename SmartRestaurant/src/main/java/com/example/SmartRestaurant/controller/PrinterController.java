@@ -13,6 +13,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static com.example.SmartRestaurant.common.Constant.URL;
 
@@ -63,6 +64,16 @@ public class PrinterController {
         return ResponseEntity.status(200).body(new ApiResponse<>(200,
                 "Thành công",
                 service.testPrint(printerId,printRuleId),
+                LocalDateTime.now()));
+    }
+
+    @GetMapping("/{shopId}")
+    @Operation(summary = "Tìm các máy in theo shop")
+    @PreAuthorize("hasAuthority('PERM_PRINTER_VIEW')")
+    public ResponseEntity<ApiResponse<List<PrinterResponse>>> getAllByShopId(@PathVariable Long shopId) {
+        return ResponseEntity.status(200).body(new ApiResponse<>(200,
+                "Thành công",
+                service.getAllByShopId(shopId),
                 LocalDateTime.now()));
     }
 }

@@ -13,4 +13,6 @@ public interface PrinterRepository extends JpaRepository<PrinterEntity, Long> {
 
     List<PrinterEntity> findAllByHostDevice_IdAndArea(Long id, PrinterAreaEntity printerArea);
 
+    List<PrinterEntity> findAllByHostDevice_Shop_Id(Long shopId);
+
 }

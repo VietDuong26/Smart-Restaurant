@@ -18,6 +18,8 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import static com.example.SmartRestaurant.validator.PrinterValidator.validateRequest;
 
@@ -105,5 +107,16 @@ public class PrinterServiceImplement implements PrinterService {
                         HostCommand.TEST_PRINT,
                         mapper.toResponseWithRule(printer, rule.getName())));
         return messageId;
+    }
+
+    @Override
+    public List<PrinterResponse> getAllByShopId(Long shopId) {
+        ShopEntity shop = shopRepository.findById(shopId)
+                .orElseThrow(() -> new NotFoundException("Cửa hàng"));
+        authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_PRINTER_VIEW");
+        return repository.findAllByHostDevice_Shop_Id(shopId)
+                .stream()
+                .map(x->mapper.toResponse(x))
+                .collect(Collectors.toList());
     }
 }
