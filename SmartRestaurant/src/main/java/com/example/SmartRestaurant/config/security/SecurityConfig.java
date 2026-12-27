@@ -35,7 +35,7 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfig() {
         //cấu hình cho phép domain nào được gọi qua be server
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:5173", "http://127.0.0.1:5174"));
+        config.setAllowedOrigins(List.of("http://localhost:5173", "http://127.0.0.1:5174","https://smartrestaurant-fe.pages.dev"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
