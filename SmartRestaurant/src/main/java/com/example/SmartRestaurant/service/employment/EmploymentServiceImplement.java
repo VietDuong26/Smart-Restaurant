@@ -32,7 +32,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import java.util.HashSet;
 import java.util.Set;
 
 import static com.example.SmartRestaurant.validator.EmploymentValidator.*;
@@ -64,14 +63,11 @@ public class EmploymentServiceImplement implements EmploymentService {
 
         authorizationService.checkOwnerOrPermissionInShop(shop, "PERM_EMPLOYMENT_ACTION");
         validateRequest(employmentRequest);
-        //kiểm tra có roleId nào bị trùng trong request không
-        Set<Long> roleIds = new HashSet<>(employmentRequest.getRoleIds());
-        if (roleIds.size() != employmentRequest.getRoleIds().size()) {
-            throw new ValidateException("Có vai trò bị trùng");
-        }
-        //kiểm tra có role nào mà không thuộc shop không
-        Set<RoleEntity> roles = roleRepository.findAllByIdInAndShopIdAndStatus(roleIds, parentId, RoleStatus.ACTIVE);
-        if (roles.size() != roleIds.size()) {
+        RoleEntity role=roleRepository.findAllByIdAndShopIdAndStatus(employmentRequest.getRoleId()
+                ,parentId
+                ,RoleStatus.ACTIVE);
+
+        if(role==null){
             throw new NotFoundException("Vai trò");
         }
         //kiểm tra email trùng
@@ -81,7 +77,7 @@ public class EmploymentServiceImplement implements EmploymentService {
         EmploymentEntity employment = mapper.toEntity(employmentRequest);
         UserEntity user = userMapper.toEntity(employmentRequest.getRegisterRequest());
         user.setPassword(passwordEncoder.encode(employmentRequest.getRegisterRequest().getPassword()));
-        user.setRoles(roles);
+        user.setRoles(Set.of(role));
         user.setStatus(UserStatus.ACTIVE);
         user.setType(AccountType.STAFF);
         UserEntity savedUser = userRepository.save(user);
@@ -101,24 +97,16 @@ public class EmploymentServiceImplement implements EmploymentService {
         if (employment.getStatus() == EmploymentStatus.TERMINATED) {
             throw new InvalidStatusException("quan hệ nhân viên-cửa hàng");
         }
-        //kiểm tra có roleId nào bị trùng trong request không
-        Set<Long> roleIds = new HashSet<>(employmentRequest.getRoleIds());
-        if (roleIds.size() != employmentRequest.getRoleIds().size()) {
-            throw new ValidateException("Có vai trò bị trùng");
-        }
-        //kiểm tra có role nào mà không thuộc shop không
-        Set<RoleEntity> roles = roleRepository.findAllByIdInAndShopIdAndStatus(roleIds, employment.getShop().getId(), RoleStatus.ACTIVE);
-        if (roles.size() != roleIds.size()) {
-            throw new NotFoundException("Vai trò");
+        RoleEntity role=roleRepository.findById(employmentRequest.getRoleId())
+                .orElseThrow(()->new NotFoundException("Vai trò"));
+        if(!role.getShop().getId().equals(employment.getShop().getId())){
+            throw new ValidateException("Vai trò không thuộc cửa hàng");
         }
         employment.setSalary(employmentRequest.getSalary());
         //xóa các role cũ của nhân viên này tại shop này
-        employment.getUser().getRoles().removeIf(role ->
-                role.getShop() != null
-                        && role.getShop().getId().equals(employment.getShop().getId())
-        );
+        employment.getUser().getRoles().clear();
         //thêm role mới
-        employment.getUser().getRoles().addAll(roles);
+        employment.getUser().getRoles().add(role);
         return mapper.toResponse(repository.save(employment));
     }
 
@@ -167,25 +155,18 @@ public class EmploymentServiceImplement implements EmploymentService {
             throw new ValidateException("Nhân viên này đang làm tại cửa hàng");
         }
         validateRehireRequest(request);
-        //kiểm tra có roleId nào bị trùng trong request không
-        Set<Long> roleIds = new HashSet<>(request.getRoleIds());
-        if (roleIds.size() != request.getRoleIds().size()) {
-            throw new ValidateException("Có vai trò bị trùng");
-        }
-        //kiểm tra có role nào mà không thuộc shop không
-        Set<RoleEntity> roles = roleRepository.findAllByIdInAndShopIdAndStatus(roleIds, shop.getId(), RoleStatus.ACTIVE);
-        if (roles.size() != roleIds.size()) {
+        RoleEntity role=roleRepository.findAllByIdAndShopIdAndStatus(request.getRoleId()
+                ,shopId
+                ,RoleStatus.ACTIVE);
+
+        if(role==null){
             throw new NotFoundException("Vai trò");
         }
         UserEntity user = userRepository.findById(userId)
                 .orElseThrow(() -> new NotFoundException("Nhân viên"));
-        //xóa các role cũ của nhân viên này tại shop này
-        user.getRoles().removeIf(role ->
-                role.getShop() != null
-                        && role.getShop().getId().equals(shopId)
-        );
+        user.getRoles().clear();
         //thêm role mới
-        user.getRoles().addAll(roles);
+        user.getRoles().add(role);
         userRepository.save(user);
         EmploymentEntity employment = mapper.toRehireEntity(request);
         employment.setShop(shop);

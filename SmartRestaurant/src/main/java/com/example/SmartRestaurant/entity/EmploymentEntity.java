@@ -30,7 +30,7 @@ public class EmploymentEntity {
     @Column(nullable = false)
     private EmploymentStatus status;
 
-    @ManyToOne
+    @OneToOne
     @JoinColumn(name = "user_id", nullable = false)
     private UserEntity user;
 

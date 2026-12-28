@@ -20,4 +20,5 @@ public interface EmploymentRepository extends JpaRepository<EmploymentEntity, Lo
 
     Page<EmploymentEntity> findAllByShop_IdAndStatus(Long shopId, EmploymentStatus status, Pageable pageable);
 
+    EmploymentEntity findByUser_Id(Long currentUserId);
 }

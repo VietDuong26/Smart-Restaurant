@@ -6,7 +6,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
-import java.util.List;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -15,5 +14,5 @@ import java.util.List;
 public class EmploymentUpdateRequest {
     private Long salary;
     private LocalDate workFrom;
-    private List<Long> roleIds;
+    private Long roleId;
 }

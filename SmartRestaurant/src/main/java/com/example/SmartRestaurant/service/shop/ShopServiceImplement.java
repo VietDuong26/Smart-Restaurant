@@ -5,11 +5,13 @@ import com.example.SmartRestaurant.dto.request.ReasonRequest;
 import com.example.SmartRestaurant.dto.request.ShopLocationRequest;
 import com.example.SmartRestaurant.dto.request.ShopRequest;
 import com.example.SmartRestaurant.dto.response.ShopResponse;
+import com.example.SmartRestaurant.entity.EmploymentEntity;
 import com.example.SmartRestaurant.entity.ShopEntity;
 import com.example.SmartRestaurant.exception.InvalidStatusException;
 import com.example.SmartRestaurant.exception.NotFoundException;
 import com.example.SmartRestaurant.exception.ValidateException;
 import com.example.SmartRestaurant.mapper.ShopMapper;
+import com.example.SmartRestaurant.repository.EmploymentRepository;
 import com.example.SmartRestaurant.repository.ShopRepository;
 import com.example.SmartRestaurant.security.CurrentUserProvider;
 import com.example.SmartRestaurant.service.authorization.AuthorizationService;
@@ -36,6 +38,7 @@ public class ShopServiceImplement implements ShopService {
     ShopMapper mapper;
     CurrentUserProvider currentUserProvider;
     AuthorizationService authorizationService;
+    EmploymentRepository employmentRepository;
 
     //owner thực hiện, nên check owner có đúng là sở hữu shop không
     @Override
@@ -169,6 +172,16 @@ public class ShopServiceImplement implements ShopService {
         shop.setLatitude(request.getLatitude());
         shop.setAttendanceRadius(request.getAttendanceRadius());
         return mapper.toResponse(repository.save(shop));
+    }
+
+    @Override
+    public ShopResponse getShopOfCurrentStaffUser() {
+        EmploymentEntity employment=employmentRepository.findByUser_Id(currentUserProvider.getCurrentUserId());
+        if(employment==null){
+            throw new NotFoundException("Quan hệ nhân viên-cửa hàng");
+        }
+        authorizationService.checkOwnerOrPermissionInShop(employment.getShop(),"PERM_SHOP_VIEW");
+        return mapper.toResponse(employment.getShop());
     }
 
 }

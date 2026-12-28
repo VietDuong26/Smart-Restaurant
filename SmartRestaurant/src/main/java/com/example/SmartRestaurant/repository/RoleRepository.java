@@ -7,8 +7,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.Set;
-
 
 @Repository
 public interface RoleRepository extends JpaRepository<RoleEntity, Long> {
@@ -24,5 +22,5 @@ public interface RoleRepository extends JpaRepository<RoleEntity, Long> {
 
     boolean existsByNameAndShopIdAndIdNot(String name, Long shopId, Long id);
 
-    Set<RoleEntity> findAllByIdInAndShopIdAndStatus(Set<Long> roleIds, Long parentId, RoleStatus active);
+    RoleEntity findAllByIdAndShopIdAndStatus(Long roleId, Long shopId, RoleStatus active);
 }

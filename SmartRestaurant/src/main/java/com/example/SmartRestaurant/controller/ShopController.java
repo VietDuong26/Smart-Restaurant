@@ -67,6 +67,19 @@ public class ShopController {
         ));
     }
 
+    @GetMapping("/me/staff")
+    @Operation(summary="Xem thông tin shop của nhân viên")
+    @PreAuthorize("hasAuthority('PERM_SHOP_VIEW')")
+    public ResponseEntity<ApiResponse<ShopResponse>> getMyShopOfStaff() {
+        return ResponseEntity.ok(new ApiResponse<>(
+                200
+                , "Thành công"
+                , shopService.getShopOfCurrentStaffUser()
+                , LocalDateTime.now()
+        ));
+    }
+
+
     @PutMapping("/{shopId}")
     @Operation(summary = "Người dùng tự sửa thông tin shop")
     @PreAuthorize("hasRole('OWNER')")

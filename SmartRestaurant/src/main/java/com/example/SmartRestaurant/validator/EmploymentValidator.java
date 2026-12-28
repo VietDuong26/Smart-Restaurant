@@ -22,8 +22,8 @@ public final class EmploymentValidator {
         if (request.getWorkFrom() == null) {
             throw new ValidateException("Ngày bắt đầu làm việc không được bỏ trống");
         }
-        if (request.getRoleIds() == null || request.getRoleIds().isEmpty()) {
-            throw new ValidateException("Danh sách chức vụ không được bỏ trống");
+        if (request.getRoleId() == null ) {
+            throw new ValidateException("Chức vụ không được bỏ trống");
         }
     }
 
@@ -40,8 +40,8 @@ public final class EmploymentValidator {
         if (request.getWorkFrom() == null) {
             throw new ValidateException("Ngày bắt đầu làm việc không được bỏ trống");
         }
-        if (request.getRoleIds() == null || request.getRoleIds().isEmpty()) {
-            throw new ValidateException("Danh sách chức vụ không được bỏ trống");
+        if (request.getRoleId() == null ) {
+            throw new ValidateException("Chức vụ không được bỏ trống");
         }
     }
 
@@ -49,8 +49,8 @@ public final class EmploymentValidator {
         if (request == null) {
             throw new ValidateException("Thông tin quan hệ nhân viên-shop không hợp lệ");
         }
-        if (request.getRoleIds() == null || request.getRoleIds().isEmpty()) {
-            throw new ValidateException("Danh sách chức vụ không được bỏ trống");
+        if (request.getRoleId() == null ) {
+            throw new ValidateException("Chức vụ không được bỏ trống");
         }
         if (request.getSalary() <= 0) {
             throw new ValidateException("Lương phải lớn hơn 0");
