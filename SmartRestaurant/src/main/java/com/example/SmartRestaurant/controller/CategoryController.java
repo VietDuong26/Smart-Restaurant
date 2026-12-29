@@ -3,12 +3,14 @@ package com.example.SmartRestaurant.controller;
 import com.example.SmartRestaurant.common.enums.CategoryStatus;
 import com.example.SmartRestaurant.dto.request.CategoryRequest;
 import com.example.SmartRestaurant.dto.response.ApiResponse;
+import com.example.SmartRestaurant.dto.response.CategoryPublicResponse;
 import com.example.SmartRestaurant.dto.response.CategoryResponse;
 import com.example.SmartRestaurant.service.category.CategoryService;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -113,6 +115,22 @@ public class CategoryController {
                 200
                 , "Thành công"
                 , null
+                , LocalDateTime.now()
+        ));
+    }
+
+    //public
+    @GetMapping("/qr-menu/{shopId}")
+    @Operation(summary ="Lấy danh sách danh mục kèm món theo shop")
+    public ResponseEntity<ApiResponse<Page<CategoryPublicResponse>>> getAllByShopIdPublic(
+            @PathVariable Long shopId,
+            @Qualifier("product") Pageable productPageable,
+            @Qualifier("category") Pageable categoryPageable
+    ) {
+        return ResponseEntity.ok(new ApiResponse<>(
+                200
+                , "Thành công"
+                , categoryService.getAllByShopIdPublic(shopId, categoryPageable,productPageable)
                 , LocalDateTime.now()
         ));
     }

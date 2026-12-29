@@ -2,6 +2,7 @@ package com.example.SmartRestaurant.service.category;
 
 import com.example.SmartRestaurant.common.enums.CategoryStatus;
 import com.example.SmartRestaurant.dto.request.CategoryRequest;
+import com.example.SmartRestaurant.dto.response.CategoryPublicResponse;
 import com.example.SmartRestaurant.dto.response.CategoryResponse;
 import com.example.SmartRestaurant.service.base.ParentResourceBaseService;
 import org.springframework.data.domain.Page;
@@ -11,4 +12,7 @@ public interface CategoryService extends ParentResourceBaseService<CategoryReque
     Page<CategoryResponse> getAllByShopId(Long shopId, CategoryStatus status, Pageable pageable);
 
     void activate(Long categoryId);
+
+    Page<CategoryPublicResponse> getAllByShopIdPublic(Long shopId, Pageable categoryPageable,Pageable productPageable);
+
 }

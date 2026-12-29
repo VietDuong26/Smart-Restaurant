@@ -1,6 +1,7 @@
 package com.example.SmartRestaurant.mapper;
 
 import com.example.SmartRestaurant.dto.request.CategoryRequest;
+import com.example.SmartRestaurant.dto.response.CategoryPublicResponse;
 import com.example.SmartRestaurant.dto.response.CategoryResponse;
 import com.example.SmartRestaurant.entity.CategoryEntity;
 import org.springframework.stereotype.Component;
@@ -20,6 +21,14 @@ public class CategoryMapper {
                 .name(category.getName())
                 .description(category.getDescription())
                 .status(category.getStatus())
+                .build();
+    }
+
+    public CategoryPublicResponse toPublicResponse(CategoryEntity category) {
+        return CategoryPublicResponse.builder()
+                .id(category.getId())
+                .name(category.getName())
+                .description(category.getDescription())
                 .build();
     }
 }

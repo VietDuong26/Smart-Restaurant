@@ -1,7 +1,9 @@
 package com.example.SmartRestaurant.service.category;
 
 import com.example.SmartRestaurant.common.enums.CategoryStatus;
+import com.example.SmartRestaurant.common.enums.ProductStatus;
 import com.example.SmartRestaurant.dto.request.CategoryRequest;
+import com.example.SmartRestaurant.dto.response.CategoryPublicResponse;
 import com.example.SmartRestaurant.dto.response.CategoryResponse;
 import com.example.SmartRestaurant.entity.CategoryEntity;
 import com.example.SmartRestaurant.entity.ShopEntity;
@@ -9,7 +11,9 @@ import com.example.SmartRestaurant.exception.InvalidStatusException;
 import com.example.SmartRestaurant.exception.NotFoundException;
 import com.example.SmartRestaurant.exception.ValidateException;
 import com.example.SmartRestaurant.mapper.CategoryMapper;
+import com.example.SmartRestaurant.mapper.ProductMapper;
 import com.example.SmartRestaurant.repository.CategoryRepository;
+import com.example.SmartRestaurant.repository.ProductRepository;
 import com.example.SmartRestaurant.repository.ShopRepository;
 import com.example.SmartRestaurant.service.authorization.AuthorizationService;
 import lombok.AccessLevel;
@@ -31,6 +35,8 @@ public class CategoryServiceImplement implements CategoryService {
     AuthorizationService authorizationService;
     CategoryMapper mapper;
     ShopRepository shopRepository;
+    ProductRepository productRepository;
+    ProductMapper productMapper;
 
 
     @Override
@@ -114,5 +120,18 @@ public class CategoryServiceImplement implements CategoryService {
         }
         category.setStatus(CategoryStatus.ACTIVE);
         repository.save(category);
+    }
+
+    @Override
+    public Page<CategoryPublicResponse> getAllByShopIdPublic(Long shopId, Pageable categoryPageable, Pageable productPageable) {
+        Page<CategoryEntity> categories = repository.findAllByShopIdAndStatus(shopId, CategoryStatus.ACTIVE, categoryPageable);
+        return categories.map(x -> {
+            CategoryPublicResponse response = mapper.toPublicResponse(x);
+            response.setProducts(productRepository.findAllByCategoryIdAndStatus(x.getId(),
+                    ProductStatus.ACTIVE,
+                    productPageable
+            ).map(y->productMapper.toResponse(y)));
+            return response;
+        });
     }
 }

@@ -62,6 +62,7 @@ public class SecurityConfig {
                                 , "/smart-restaurant/v1/auth/refresh-token"
                                 , "/ws/**"
                                 , "/smart-restaurant/v1/order"
+                                , "/smart-restaurant/v1/category/qr-menu/**"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
