@@ -38,7 +38,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import static com.example.SmartRestaurant.validator.AuthValidator.*;
-import static org.apache.commons.codec.digest.DigestUtils.sha256;
+import static org.apache.commons.codec.digest.DigestUtils.sha256Hex;
 
 @Service
 @RequiredArgsConstructor
@@ -137,7 +137,7 @@ public class UserServiceImplement implements UserService {
         Date now = new Date();
         Date expiryDate = new Date(now.getTime() + refreshExpiration);
         String refreshToken = jwtService.generateRefreshToken(userDetails, expiryDate);
-        refreshTokenService.create(RefreshTokenEntity.builder().hashToken(String.valueOf(sha256(refreshToken))).user(user).expiredDate(expiryDate).build());
+        refreshTokenService.create(RefreshTokenEntity.builder().hashToken(String.valueOf(sha256Hex(refreshToken))).user(user).expiredDate(expiryDate).build());
         return LoginResponse.builder().userId(user.getId()).email(user.getEmail()).name(user.getName()).accessToken(accessToken).refreshToken(refreshToken).build();
     }
 
@@ -156,6 +156,6 @@ public class UserServiceImplement implements UserService {
 
     @Override
     public void logout(String refreshToken) {
-        refreshTokenService.deleteByHashToken(String.valueOf(sha256(refreshToken)));
+        refreshTokenService.deleteByHashToken(String.valueOf(sha256Hex(refreshToken)));
     }
 }
