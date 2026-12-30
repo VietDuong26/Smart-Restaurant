@@ -48,7 +48,7 @@ public class JwtFilter extends OncePerRequestFilter {
                     SecurityContextHolder.getContext().setAuthentication(authToken);
                 }
             }
-
+            filterChain.doFilter(request, response);
         } catch (Exception e) {
             e.printStackTrace();
             SecurityContextHolder.clearContext();
@@ -59,6 +59,6 @@ public class JwtFilter extends OncePerRequestFilter {
                     e
             );
         }
-        filterChain.doFilter(request, response);
+
     }
 }
